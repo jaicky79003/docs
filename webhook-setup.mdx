@@ -1,0 +1,32 @@
+---
+title: "Set up webhooks"
+description: "Register a notification URL for your store and choose which invoice events to receive."
+---
+
+Before starting, get the HTTPS webhook URL from your [plugin](/integrations#platform-plugins) or developer. It must accept notifications from JamsrPay. A storefront homepage or customer redirect URL serves a different purpose.
+
+## Register the receiver
+
+1. Select your test store in the [sandbox](https://sandbox.jamsrpay.com/). Under **Developers**, open **Webhooks**.
+2. Open **Create Webhook**. Give it a **Label**, such as **Demo shop orders**, and enter the receiver’s **URL**.
+3. Under **Events**, select the notifications your integration handles. For example, choose `invoice.paid` for completed payments and `invoice.expired` for expired invoices. Check your plugin’s requirements for additional events.
+4. Save the webhook and copy its **Secret Key** when it appears. Store this signing secret in your plugin configuration or backend.
+5. Check the saved URL and confirm the webhook is **Enabled**.
+
+<Note>The video uses demonstration credentials. Enter your own endpoint and use the signing secret generated for your store.</Note>
+
+<iframe
+  className="w-full aspect-video rounded-xl"
+  src="https://www.youtube-nocookie.com/embed/w2k2HvzfB28"
+  title="Set up JamsrPay webhook notifications"
+  loading="lazy"
+  allowFullScreen
+/>
+
+[Watch on YouTube](https://www.youtube.com/watch?v=w2k2HvzfB28) · [See the event selector at 0:07](https://www.youtube.com/watch?v=w2k2HvzfB28&t=7s)
+
+## Confirm delivery
+
+Run a [sandbox payment](/test-payment). Check the receiving application’s logs for the selected event and confirm the matching order updates once. If nothing arrives, check the active store, saved URL, event selection, and enabled state.
+
+If signature verification fails, check that the receiver uses this webhook’s signing secret and the unmodified request body. See [Verify webhook signatures](/webhooks) for the developer steps.

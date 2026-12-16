@@ -1,0 +1,22 @@
+---
+title: "Create a payment link"
+description: "Share a checkout with a customer without writing code."
+---
+
+A payment link lets a customer open checkout from a message or email. Start with a test order so you can review the experience before sharing the link.
+
+## Prepare a link
+
+1. Select the correct store in the [sandbox](https://sandbox.jamsrpay.com/). Check that you have [enabled a test payment option](/accepted-currencies).
+2. Open **Payment Links** in the store sidebar and start a new link.
+3. Enter the amount and select the pricing currency. For example, enter **25** and choose **EUR** for a €25 order. To price the order in USDT, choose **USDT** instead.
+4. If the form offers an order reference, use a unique value you can find later, such as **DEMO-1025**.
+5. Review the price and currency, create the link, and copy the checkout URL.
+
+## Check the customer experience
+
+Open the link in a private browser window. Confirm the store, total, and available payment options. For a €25 order, the token amount can differ from 25. The invoice gives the exact amount and network the customer should use.
+
+Share a sandbox link only with a tester. Ask them to follow [Test a payment](/test-payment) and verify the result in your dashboard before marking the order complete.
+
+<Tip>For a new checkout URL on every order, use [hosted checkout](/quickstart) from your server.</Tip>
