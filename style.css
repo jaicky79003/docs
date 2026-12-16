@@ -1,0 +1,86 @@
+/* The payment flow uses real text so descriptions wrap at narrow widths. */
+ol.jp-flow {
+  --accent: #2853cc;
+  --tint: #edf3ff;
+  --line: #9ebaf8;
+  --heading: #122344;
+  --body: #465774;
+  --edge: #d6e2f8;
+  --surface: #f9fbff;
+  list-style: none;
+  margin: 1.5rem 0;
+  padding: 0;
+  border-radius: 18px;
+  border: 1px solid var(--edge);
+  background: var(--surface);
+}
+.dark ol.jp-flow {
+  --accent: #98baff;
+  --tint: #1b325a;
+  --line: #5076bc;
+  --heading: #f1f6ff;
+  --body: #c2cfe4;
+  --edge: #293c5e;
+  --surface: #101c31;
+}
+ol.jp-flow > li {
+  display: grid;
+  grid-template-columns: 44px 1fr;
+  gap: clamp(12px, 3vw, 20px);
+  position: relative;
+  margin: 0;
+  padding: 0 clamp(14px, 4vw, 26px);
+  color: var(--body);
+  font-size: 15px;
+  line-height: 1.5;
+}
+ol.jp-flow > li > div {
+  padding: 17px 0;
+}
+ol.jp-flow > li + li > div {
+  border-top: 1px solid var(--edge);
+}
+ol.jp-flow span {
+  display: block;
+  color: var(--accent);
+  font: 650 11px/16px ui-monospace, monospace;
+  text-transform: uppercase;
+  letter-spacing: .07em;
+}
+ol.jp-flow .jp-title {
+  font-weight: 600;
+  display: block;
+  font-size: 17px;
+  color: var(--heading);
+  margin: 3px 0;
+}
+ol.jp-flow svg {
+  width: 44px;
+  height: 44px;
+  box-sizing: border-box;
+  padding: 10px;
+  margin-top: 20px;
+  color: var(--accent);
+  background: var(--tint);
+  border-radius: 14px;
+}
+ol.jp-flow > li:not(:last-child)::before,
+ol.jp-flow > li:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  left: calc(clamp(14px, 4vw, 26px) + 21px);
+}
+ol.jp-flow > li:not(:last-child)::before {
+  top: 70px;
+  bottom: -11px;
+  width: 2px;
+  background: var(--line);
+}
+ol.jp-flow > li:not(:last-child)::after {
+  bottom: -12px;
+  width: 8px;
+  height: 8px;
+  border: solid var(--line);
+  border-width: 0 2px 2px 0;
+  transform: translateX(-3px) rotate(45deg);
+}
