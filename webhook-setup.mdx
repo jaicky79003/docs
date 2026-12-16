@@ -1,19 +1,21 @@
 ---
 title: "Set up webhooks"
-description: "Register a notification URL for your store and choose which invoice events to receive."
+description: "Receive real-time notifications on your website or application when a payment status changes."
 ---
 
-Before starting, get the HTTPS webhook URL from your [plugin](/integrations#platform-plugins) or developer. It must accept notifications from JamsrPay. A storefront homepage or customer redirect URL serves a different purpose.
+## Create a webhook
 
-## Register the receiver
+1. Open your store in the [JamsrPay sandbox](https://sandbox.jamsrpay.com/).
+2. In the left sidebar, under **Developers**, select **Webhooks**.
+3. Click the **Create New Webhook** button.
+4. Enter a **Label** to identify your webhook, such as *My Website*.
+5. Enter the **Webhook URL** provided by your developer or payment plugin.
+6. Under **Events**, select the events you want to receive notifications for.
+7. Save the webhook.
+8. Copy your **Secret Key** and store it securely.
+9. Confirm that the webhook is **Enabled**.
 
-1. Select your test store in the [sandbox](https://sandbox.jamsrpay.com/). Under **Developers**, open **Webhooks**.
-2. Open **Create Webhook**. Give it a **Label**, such as **Demo shop orders**, and enter the receiver’s **URL**.
-3. Under **Events**, select the notifications your integration handles. For example, choose `invoice.paid` for completed payments and `invoice.expired` for expired invoices. Check your plugin’s requirements for additional events.
-4. Save the webhook and copy its **Secret Key** when it appears. Store this signing secret in your plugin configuration or backend.
-5. Check the saved URL and confirm the webhook is **Enabled**.
-
-<Note>The video uses demonstration credentials. Enter your own endpoint and use the signing secret generated for your store.</Note>
+<Warning>Your webhook secret key is displayed only once. Keep it confidential and never share it publicly.</Warning>
 
 <iframe
   className="w-full aspect-video rounded-xl"
@@ -23,12 +25,6 @@ Before starting, get the HTTPS webhook URL from your [plugin](/integrations#plat
   allowFullScreen
 />
 
-## Confirm delivery
-
-Run a [sandbox payment](/test-payment). Check the receiving application’s logs for the selected event and confirm the matching order updates once. If nothing arrives, check the active store, saved URL, event selection, and enabled state.
-
-If signature verification fails, check that the receiver uses this webhook’s signing secret and the unmodified request body. See [Verify webhook signatures](/webhooks) for the developer steps.
-
 ## Next step
 
-[Review supported currencies and networks →](/currencies)
+[Supported currencies and networks →](/currencies)
