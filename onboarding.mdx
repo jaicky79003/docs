@@ -1,0 +1,26 @@
+---
+title: "Merchant onboarding"
+description: "Prepare your store for a test order and a controlled production launch."
+---
+
+## Prepare a test store
+
+1. Start at the [sandbox](https://sandbox.jamsrpay.com/). Sign in or create an account. Confirm that the store and credentials belong to your test environment before continuing.
+2. Choose the assets and networks you can receive. Check each destination with your wallet provider. For example, USDT on Ethereum and USDT on TRON have different currency identifiers.
+3. Obtain the store API key and keep it in a server-side secret manager. Give your checkout backend access to the key. Keep it out of browser code, screenshots, and request logs.
+4. Confirm the sandbox API base URL and supported test funding method with JamsrPay. The [published specification](https://api.jamsrpay.com/scalar) omits environment URLs. The sandbox link above opens the website.
+
+## Test before launch
+
+Run the [checkout guide](/quickstart) with test credentials. Use these acceptance checks where your test environment supports them.
+
+| Scenario | Expected behavior in your store |
+| --- | --- |
+| Customer closes the checkout | A background check still finds the invoice by ID. |
+| Customer pays only part | The order stays on hold and the checkout shows the remaining amount. |
+| Customer reloads after settlement | Your store fulfills the order once. |
+| Invoice expires | The checkout hides the old payment instructions and offers a fresh attempt. |
+
+## Switch to production
+
+Open [JamsrPay production](https://jamsrpay.com/). Check the live store, wallet destinations, return URLs, API host, and key together. Keep test records separate from live orders. Run one small authorized purchase above the applicable minimum and [reconcile the transfer](/settlements) before opening checkout to all customers.

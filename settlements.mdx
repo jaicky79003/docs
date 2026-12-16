@@ -1,0 +1,19 @@
+---
+title: "Reconcile settlements"
+description: "Trace an order from the customer’s payment to the receiving wallet."
+---
+
+The [V2 site](https://sandbox.jamsrpay.com/) describes direct settlement to your wallet. Track invoice completion and wallet credits separately. The public web API provides invoice and receipt reads but lists no payout or settlement-report operation.
+
+## Match the records
+
+1. Start with the order, payment ID, and invoice ID. Read the [invoice](/api/get-invoice) and compare `inputAmount` and `inputCurrency` with the original sale.
+2. Compare `paidAmount` and `payableAmount` in `paymentCurrency` using decimal arithmetic. Keep the original sale currency in a separate ledger column.
+3. Record each transaction’s `txId`, `amount`, `toAddress`, and `isConfirmed`. Match the network and transfer details against wallet history. If forwarding changes the transaction ID, obtain the corresponding settlement record from JamsrPay.
+4. If you have a receipt ID, retrieve the [receipt](/api/get-receipt) and retain its amounts, status, and transactions. Scalar does not establish that the receipt and invoice IDs are interchangeable.
+
+## Investigate a difference
+
+For a 50 USD sale paid in USDT, compare the wallet credit with the expected token amount after any documented fees. Use the invoice’s exchange rate for context. A later market quote can differ.
+
+If the amounts still disagree, collect the order reference, invoice ID, network, transaction IDs, and timestamps for support. Exclude private keys and API credentials. Keep the difference open in your ledger until you can explain it.

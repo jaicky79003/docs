@@ -1,0 +1,27 @@
+---
+title: "Payment lifecycle"
+description: "Use invoice status and confirmation data to decide what the customer sees and when to fulfill."
+---
+
+[Get payment](/api/get-payment) returns pricing and accepted currencies. Track progress with [Get invoice](/api/get-invoice). The API defines four `InvoiceStatus` values. The actions below are recommended store behavior. Scalar specifies no fixed transition order.
+
+| Invoice status | Checkout behavior | Order handling |
+| --- | --- | --- |
+| `Pending` | Show current instructions while the invoice is valid. | Wait for payment. |
+| `Processing` | Show confirmation progress. | Keep fulfillment on hold. |
+| `Settled` | Show completion after verifying the order. | Apply the checks below once. |
+| `Expired` | Stop showing the old address for new transfers. | Review any funds received before retrying. |
+
+## Handle partial and unconfirmed transfers
+
+If `isPaidPartial` is true, read `dueAmount` and inspect `unconfirmedDueAmount` before asking for more. For example, a customer might have sent the balance while the second transaction still awaits confirmation. If `unconfirmedIsFullPaid` is true, show a waiting message to prevent a duplicate transfer.
+
+Use `transactions[].confirmations`, `transactions[].isConfirmed`, and `requiredConfirmations` for progress. Respect `validTill` and `isExpired`. If funds arrive after expiry, preserve the transaction IDs for manual review.
+
+## Fulfill once
+
+1. Fetch the invoice on your server using the ID saved at creation. Compare the ID, input amount, input currency, and payment currency with your records. Check `merchantOrderId` when present.
+2. Require `Settled` and `isFullPaid` before automatic fulfillment. Hold conflicting data for review.
+3. Record fulfillment and queue delivery in one database transaction with a unique constraint on the order ID. This protects against concurrent checks and multiple attempts for one order.
+
+A browser redirect alone cannot establish payment. Keep checking open orders through your [background worker](/webhooks).
