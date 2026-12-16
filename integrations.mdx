@@ -1,0 +1,57 @@
+---
+title: "SDKs, plugins, and example apps"
+sidebarTitle: "SDKs and plugins"
+description: "Choose a hosted checkout, build an invoice screen, or connect a commerce platform."
+---
+
+## Choose your integration
+
+| Goal | Start here |
+| --- | --- |
+| Add payments to an existing store | [Platform plugins](#platform-plugins) |
+| Let JamsrPay host checkout | Create a payment intent with an [SDK](#official-sdks) and redirect the customer to the returned checkout URL. |
+| Build a custom payment screen | Use an SDK to create a direct invoice with a selected asset and network, or create an invoice from a payment intent. |
+| Try the SDK without a key | Run the [sandbox quickstart](/quickstart). |
+
+The [official SDK specification](https://github.com/JamsrPay/sdks/blob/main/specs/public.openapi.json) uses `/v1`. Use the sandbox environment explicitly for public calls and test keys for authenticated requests.
+
+## Official SDKs
+
+Open the guide for your runtime to find installation instructions and sample code. For Go and PHP, the package links point to the standalone distribution repositories.
+
+| Language | Package | Guide |
+| --- | --- | --- |
+| TypeScript / JavaScript | `@jamsrpay/sdk` | [Node.js, Bun, Deno, and edge runtimes](https://github.com/JamsrPay/sdks/tree/main/packages/typescript) |
+| Python | `jamsrpay` | [Sync and async clients](https://github.com/JamsrPay/sdks/tree/main/packages/python) |
+| PHP | [jamsrpay/jamsrpay-php](https://github.com/JamsrPay/jamsrpay-php) | [Composer setup](https://github.com/JamsrPay/sdks/tree/main/packages/php) |
+| Go | [github.com/JamsrPay/jamsrpay-go](https://github.com/JamsrPay/jamsrpay-go) | [Go client](https://github.com/JamsrPay/sdks/tree/main/packages/go) |
+| Ruby | `jamsrpay` | [Ruby client](https://github.com/JamsrPay/sdks/tree/main/packages/ruby) |
+| Rust | `jamsrpay` | [Async Rust client](https://github.com/JamsrPay/sdks/tree/main/packages/rust) |
+| C# / .NET | `JamsrPay` | [.NET client](https://github.com/JamsrPay/sdks/tree/main/packages/dotnet) |
+| Java / Kotlin | `io.github.jamsrpay:jamsrpay-java` | [JVM client](https://github.com/JamsrPay/sdks/tree/main/packages/java) |
+
+### Test your integration
+
+1. Get a test key from your [sandbox account](https://sandbox.jamsrpay.com/). Keep it on the server. The [SDK configuration guide](https://github.com/JamsrPay/sdks#environments) describes how the key prefix selects the environment.
+2. Use store asset discovery to show valid [currency and network combinations](/currencies). Create a payment intent for hosted checkout or an invoice for a specific asset and network.
+3. Display live progress with the SDK’s server-sent events stream. Use [verified webhook events](/webhooks#sdk-webhook-events) and a server-side invoice lookup to decide when to fulfill.
+4. Test duplicate delivery and an expired invoice. Check that each order can be fulfilled only once.
+
+## Platform plugins
+
+Choose your platform to check version requirements, installation steps, and webhook settings. The [plugin repository](https://github.com/JamsrPay/sdks/tree/main/plugins) includes build instructions for packaged releases.
+
+| Platform type | Integration guides |
+| --- | --- |
+| WordPress | [WooCommerce](https://github.com/JamsrPay/sdks/tree/main/plugins/woocommerce) · [Easy Digital Downloads](https://github.com/JamsrPay/sdks/tree/main/plugins/edd) |
+| Online stores | [PrestaShop](https://github.com/JamsrPay/sdks/tree/main/plugins/prestashop) · [OpenCart](https://github.com/JamsrPay/sdks/tree/main/plugins/opencart) · [Magento / Adobe Commerce](https://github.com/JamsrPay/sdks/tree/main/plugins/magento) · [Shopware](https://github.com/JamsrPay/sdks/tree/main/plugins/shopware) |
+| Custom storefronts | [Bagisto](https://github.com/JamsrPay/sdks/tree/main/plugins/bagisto) · [Medusa](https://github.com/JamsrPay/sdks/tree/main/plugins/medusa) · [Shopify offsite payments app](https://github.com/JamsrPay/sdks/tree/main/plugins/shopify) |
+| Hosting and billing | [WHMCS](https://github.com/JamsrPay/sdks/tree/main/plugins/whmcs) · [Paymenter](https://github.com/JamsrPay/sdks/tree/main/plugins/paymenter) · [FOSSBilling](https://github.com/JamsrPay/sdks/tree/main/plugins/fossbilling) · [Blesta](https://github.com/JamsrPay/sdks/tree/main/plugins/blesta) |
+| Communities | [XenForo](https://github.com/JamsrPay/sdks/tree/main/plugins/xenforo) · [NamelessMC Store](https://github.com/JamsrPay/sdks/tree/main/plugins/namelessmc) |
+| Business management | [Odoo](https://github.com/JamsrPay/sdks/tree/main/plugins/odoo) |
+
+The Shopify integration requires Shopify Payments Partner approval and certificates. Read its prerequisites before planning deployment.
+
+## Example apps
+
+The [Next.js](https://github.com/JamsrPay/jamsrpay-nextjs-example) and [Node.js](https://github.com/JamsrPay/jamsrpay-nodejs-example) example apps use an older API. Their requests and webhook handlers are incompatible with this SDK guide. For a sandbox implementation, start with the [JavaScript quickstart](/quickstart) and [signed webhook example](/webhooks).

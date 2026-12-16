@@ -1,0 +1,43 @@
+---
+title: "Supported currencies and networks"
+description: "Set your price in fiat or crypto, then let the customer choose a payment asset and test network."
+---
+
+## Pricing currencies
+
+Use `pricingCurrency` in the JavaScript SDK to set the unit of your price. For example, `pricingAmount: "50.00"` with `pricingCurrency: "USD"` prices the order in dollars. The customer can pay in USDT if your store accepts it. You can also price the order directly in USDT or BTC.
+
+| Type | Currency IDs |
+| --- | --- |
+| Fiat | CAD, CHF, EUR, GBP, HKD, ILS, INR, JPY, PHP, USD |
+| Crypto | BNB, BTC, DAI, ETH, EURC, LTC, POL, SOL, TRX, USDC, USDT |
+
+## Payment assets
+
+The [sandbox asset catalog](https://api-sandbox.jamsrpay.com/v1/assets) lists platform assets. A store can accept a subset. Query the [store’s asset and network pairs](/api/list-store-assets-by-path) before displaying options.
+
+```js
+import { JamsrPay } from "@jamsrpay/sdk";
+
+const client = new JamsrPay({ environment: "sandbox" });
+const storeId = process.env.JAMSRPAY_STORE_ID;
+if (!storeId) throw new Error("Set your sandbox store ID");
+const pairs = await client.storeAssets.list(storeId);
+console.table(pairs.map(({ assetId, networkId }) => ({ assetId, networkId })));
+```
+
+## Test networks
+
+The SDK defines these test network IDs. Offer a pair only when the store returns it. Never substitute a mainnet ID for a missing test network.
+
+| Network | SDK network ID |
+| --- | --- |
+| Bitcoin Testnet | `BTC_TESTNET` |
+| BNB Smart Chain Testnet | `BSC_TESTNET` |
+| Ethereum Sepolia | `ETH_SEPOLIA` |
+| Litecoin Testnet | `LTC_TESTNET` |
+| Polygon Amoy | `POL_AMOY` |
+| Solana Devnet | `SOL_DEVNET` |
+| TRON Nile | `TRON_NILE` |
+
+For example, if your store returns USDT on TRON Nile, pass `assetId: "USDT"` and `networkId: "TRON_NILE"` when [creating the invoice](/api/create-invoice). Display the asset, network, address, and payable amount together.

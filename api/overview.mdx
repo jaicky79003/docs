@@ -1,27 +1,31 @@
 ---
-title: "Web API overview"
-description: "Authentication, request formats, and identifiers for the nine published operations."
+title: "Sandbox API reference"
+description: "Use the ten operations in the official JamsrPay SDK specification to build and test checkout."
 ---
 
-The reference uses the OpenAPI 3.1 document embedded in [Scalar](https://api.jamsrpay.com/scalar). The published paths start with `/web`.
+Send requests to `https://api-sandbox.jamsrpay.com`. Use the checkout URL returned by the sandbox. URLs in the reference schemas are illustrative. Production is temporarily closed. The reference follows the [OpenAPI document shipped with the SDKs](https://github.com/JamsrPay/sdks/blob/main/specs/public.openapi.json).
 
-## Connectivity
-
-The following read-only check uses the host serving Scalar. Confirm the correct origin for your environment before sending credentials.
+## Try a public request
 
 ```bash
-curl -fsS https://api.jamsrpay.com/web/health
+curl -fsS https://api-sandbox.jamsrpay.com/v1/assets/USDT
 ```
 
-## Authentication and formats
+The response describes the asset. For store-specific payment options, [list the store’s asset and network pairs](/api/list-store-assets-by-path).
 
-[Create payment](/api/create-payment) declares the `x-api-key` header. The other operations declare no security scheme. Keep the key on your server. Send JSON bodies with `Content-Type: application/json`.
+## Choose an operation
 
-| Task | Value to use |
-| --- | --- |
-| Price a sale | Pass a number as `amount` to create a payment. |
-| Select a network | Use the payment’s `acceptedCurrencies` and check [currency configuration](/api/get-config) for disabled assets and minimums. |
-| Request a quote | [Get exchange rate](/api/get-exchange-rate) requires path parameter `id` and query parameters `from`, `to`, and `amount`. Here the amount is a string. Confirm which ID to supply with JamsrPay because Scalar leaves its meaning unspecified. |
-| Read return URLs | Use the invoice ID with [Get invoice config](/api/get-invoice-config). |
+| Goal | Request | Authentication |
+| --- | --- | --- |
+| Open hosted checkout | [Create payment intent](/api/create-payment-intent) | Sandbox API key |
+| Specify an asset and network up front | [Create invoice](/api/create-invoice) | Sandbox API key |
+| Select an asset for an existing intent | [Create invoice for a payment intent](/api/create-invoice-for-payment) | Intent ID, no API key |
+| Monitor a transfer | [Get invoice](/api/get-invoice) or [stream events](/api/stream-invoice-events) | Invoice ID, no API key |
 
-Check the HTTP result and validate required fields before updating an order. The specification provides no common error envelope. Keep diagnostic logs free of secrets.
+Send the server-side test key in `x-api-key` for authenticated requests. Keep IDs private because read operations are public by ID. Use a separate [webhook signing secret](/webhooks) to verify events.
+
+## SDK and HTTP field names
+
+JavaScript uses camel case, such as `pricingAmount` and `checkoutUrl`. JSON over HTTP uses `pricing_amount` and `checkout_url`. The SDK handles this conversion. Send amounts as decimal strings.
+
+For retries of the same creation request, use a stable `idempotencyKey` in the SDK request options. Use a new key for each distinct operation. See the [sandbox quickstart](/quickstart) for a complete example.

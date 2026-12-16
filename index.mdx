@@ -1,21 +1,37 @@
 ---
 title: "JamsrPay Crypto Payment Gateway"
 sidebarTitle: "Overview"
-description: "Accept cryptocurrency payments on your website or app and receive funds directly in your wallet."
+description: "Build and test crypto checkout for your website or app in the JamsrPay sandbox."
 ---
 
-With JamsrPay, you can keep your prices in a familiar currency like USD or EUR while customers pay in crypto. At checkout, customers choose from the assets and networks your store accepts, such as Bitcoin or USDT on TRON.
+You can price invoices in any supported fiat currency or cryptocurrency, including **USD, USDT, and BTC**. At checkout, customers choose from the cryptocurrencies and networks your store accepts. For example, you can price an invoice in USD and let your customer pay in USDT on TRON.
 
 <Columns cols={2}>
   <Card title="Set up your store" img="/images/store.svg" href="/onboarding" cta="Start merchant onboarding">
-    Choose where to receive funds, prepare your API key, and plan your first test order.
+    Prepare your test key, check the store’s networks, and plan a sandbox payment.
   </Card>
-  <Card title="Integrate JamsrPay" img="/images/integration.svg" href="/quickstart" cta="Build a checkout">
-    Create a payment for a 50 USD order and display the customer’s invoice using the API.
+  <Card title="Integrate JamsrPay" img="/images/integration.svg" href="/integrations" cta="Explore integrations">
+    Choose an SDK or connect a platform plugin to your sandbox store.
   </Card>
 </Columns>
 
+## Supported currencies and networks
+
+<ul className="jp-assets not-prose" aria-label="Featured cryptocurrencies">
+  <li><img src="/images/assets/btc.svg" alt="" width="32" height="32" />BTC</li>
+  <li><img src="/images/assets/eth.svg" alt="" width="32" height="32" />ETH</li>
+  <li><img src="/images/assets/usdt.svg" alt="" width="32" height="32" />USDT</li>
+  <li><img src="/images/assets/usdc.svg" alt="" width="32" height="32" />USDC</li>
+  <li><img src="/images/assets/sol.svg" alt="" width="32" height="32" />SOL</li>
+  <li><img src="/images/assets/trx.svg" alt="" width="32" height="32" />TRX</li>
+  <li><img src="/images/assets/bnb.svg" alt="" width="32" height="32" />BNB</li>
+</ul>
+
+[View all supported currencies and networks →](/currencies)
+
 ## How JamsrPay works
+
+In hosted checkout, JamsrPay guides the customer through asset selection and payment. Use only test funds in the sandbox.
 
 <ol className="jp-flow not-prose" aria-label="Payment flow">
   <li>
@@ -24,8 +40,8 @@ With JamsrPay, you can keep your prices in a familiar currency like USD or EUR w
     </svg>
     <div>
       <span>01 · Store</span>
-      <div className="jp-title">Create a payment</div>
-      <div>Your server sends the order total and currency to JamsrPay.</div>
+      <div className="jp-title">Create a payment intent</div>
+      <div>Your server sends JamsrPay the order total and the currency you used to set the price.</div>
     </div>
   </li>
   <li>
@@ -34,7 +50,7 @@ With JamsrPay, you can keep your prices in a familiar currency like USD or EUR w
     </svg>
     <div>
       <span>02 · Customer</span>
-      <div className="jp-title">Choose a currency</div>
+      <div className="jp-title">Choose how to pay</div>
       <div>The customer selects an available asset and network, such as USDT on TRON.</div>
     </div>
   </li>
@@ -45,7 +61,7 @@ With JamsrPay, you can keep your prices in a familiar currency like USD or EUR w
     <div>
       <span>03 · JamsrPay</span>
       <div className="jp-title">Issue an invoice</div>
-      <div>Your checkout requests an invoice and displays the address, amount, and deadline.</div>
+      <div>JamsrPay displays the invoice address, amount, and payment deadline.</div>
     </div>
   </li>
   <li>
@@ -74,11 +90,28 @@ With JamsrPay, you can keep your prices in a familiar currency like USD or EUR w
     </svg>
     <div>
       <span>06 · Merchant</span>
-      <div className="jp-title">Receive funds</div>
-      <div>Funds go to your wallet. Your server verifies full settlement before fulfilling the order.</div>
+      <div className="jp-title">Verify payment</div>
+      <div>Your server verifies the paid invoice and matches it to the test order before simulating fulfillment.</div>
     </div>
   </li>
 </ol>
+
+## Why JamsrPay?
+
+<Columns cols={2}>
+  <Card title="Payment reconciliation" icon="wallet" href="/settlements">
+    Match sandbox transaction records to invoices and orders.
+  </Card>
+  <Card title="Multiple networks" icon="network-wired" href="/currencies">
+    Offer customers a choice of networks for assets such as USDT.
+  </Card>
+  <Card title="Flexible pricing" icon="tags" href="/api/create-payment-intent">
+    Keep your catalog in fiat or set prices directly in crypto.
+  </Card>
+  <Card title="Checkout options" icon="code" href="/integrations">
+    Use a commerce plugin, send customers to hosted checkout, or build your own payment screen.
+  </Card>
+</Columns>
 
 ## Manage payments
 
@@ -86,6 +119,10 @@ With JamsrPay, you can keep your prices in a familiar currency like USD or EUR w
 | --- | --- |
 | Decide what to do when a customer sends only part of the amount | [Payment lifecycle](/lifecycle) |
 | Track an order after the customer closes checkout | [Webhooks and status checks](/webhooks) |
-| Match a customer's payment to a wallet deposit | [Settlement reconciliation](/settlements) |
+| Match a sandbox transfer to an order | [Invoice reconciliation](/settlements) |
 
-For authentication details, request fields, and response formats, see the [API reference](/api/overview).
+## Developer resources
+
+- [SDK quickstart](/quickstart) — List sandbox assets and create a hosted checkout.
+- [SDKs and plugins](/integrations) — Find your language or commerce platform.
+- [API reference](/api/overview) — Explore sandbox endpoints, headers, and responses.

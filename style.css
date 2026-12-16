@@ -84,3 +84,29 @@ ol.jp-flow > li:not(:last-child)::after {
   border-width: 0 2px 2px 0;
   transform: translateX(-3px) rotate(45deg);
 }
+
+ul.jp-assets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px 8px;
+  margin: 1.25rem 0;
+  padding: 0;
+  list-style: none;
+}
+ul.jp-assets > li {
+  display: grid;
+  flex: 1 0 62px;
+  justify-items: center;
+  gap: 7px;
+  margin: 0;
+  padding: 0;
+  font-size: 13px;
+  font-weight: 600;
+}
+ul.jp-assets img {
+  width: 32px;
+  height: 32px;
+  object-fit: contain;
+  margin: 0;
+  border-radius: 50%;
+}

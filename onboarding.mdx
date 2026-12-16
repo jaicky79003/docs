@@ -1,26 +1,25 @@
 ---
 title: "Merchant onboarding"
-description: "Prepare your store for a test order and a controlled production launch."
+description: "Prepare a sandbox store for your first test payment."
 ---
 
-## Prepare a test store
+## Prepare your account
 
-1. Start at the [sandbox](https://sandbox.jamsrpay.com/). Sign in or create an account. Confirm that the store and credentials belong to your test environment before continuing.
-2. Choose the assets and networks you can receive. Check each destination with your wallet provider. For example, USDT on Ethereum and USDT on TRON have different currency identifiers.
-3. Obtain the store API key and keep it in a server-side secret manager. Give your checkout backend access to the key. Keep it out of browser code, screenshots, and request logs.
-4. Confirm the sandbox API base URL and supported test funding method with JamsrPay. The [published specification](https://api.jamsrpay.com/scalar) omits environment URLs. The sandbox link above opens the website.
+1. Open the [JamsrPay sandbox](https://sandbox.jamsrpay.com/) and sign in or register. Select your test store and record its store ID.
+2. Check the [assets and networks](/currencies) available to the store. Choose a test network for which you have test funds.
+3. Obtain a sandbox API key beginning with `apisec_test_`. Store it in your backend secret manager. Keep it out of browser code, source control, and logs.
+4. If you receive [webhooks](/webhooks), configure your receiver and store the sandbox signing secret separately.
 
-## Test before launch
+<Warning>Production is temporarily closed. Use only sandbox credentials, test wallets, and test funds. Never send real funds to a sandbox invoice.</Warning>
 
-Run the [checkout guide](/quickstart) with test credentials. Use these acceptance checks where your test environment supports them.
+## Choose a checkout
 
-| Scenario | Expected behavior in your store |
-| --- | --- |
-| Customer closes the checkout | A background check still finds the invoice by ID. |
-| Customer pays only part | The order stays on hold and the checkout shows the remaining amount. |
-| Customer reloads after settlement | Your store fulfills the order once. |
-| Invoice expires | The checkout hides the old payment instructions and offers a fresh attempt. |
+- **Hosted checkout** — Follow the [SDK quickstart](/quickstart) to let customers choose an asset and network.
+- **Custom checkout** — Use [store assets](/api/list-store-assets-by-path) and [invoices](/api/create-invoice) to control the payment screen.
+- **Commerce platform** — Find your [platform plugin](/integrations#platform-plugins) and configure it for testing.
 
-## Switch to production
+## Check your order handling
 
-Open [JamsrPay production](https://jamsrpay.com/). Check the live store, wallet destinations, return URLs, API host, and key together. Keep test records separate from live orders. Run one small authorized purchase above the applicable minimum and [reconcile the transfer](/settlements) before opening checkout to all customers.
+Test a completed payment, a partial transfer, and an expired invoice where supported. Close the checkout before confirmation to verify your backend still receives updates. Replay a verified event in your test harness and confirm the order completes only once.
+
+Finish by [matching the invoice to the test order](/settlements).

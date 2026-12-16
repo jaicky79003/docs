@@ -1,66 +1,73 @@
 ---
-title: "Build a checkout"
-description: "Create a payment, choose an accepted currency, and display a live invoice."
+title: "Build a sandbox checkout"
+sidebarTitle: "SDK quickstart"
+description: "Explore assets without a key, then create a hosted checkout with the official JavaScript SDK."
 ---
 
-This example prices an order at 50 USD. A **payment** records that price. An **invoice** tells the customer how much crypto to send, where to send it, and when the payment is due. Save both IDs with your order number.
+## 1. Install the SDK
 
-If the payment accepts USDT on TRON, use `USDT_TRC20` to create the invoice. Display the invoice’s `payableAmount` in USDT instead of assuming the customer owes 50 tokens.
-
-Run these commands in one Bash session with cURL and jq. Set `BASE_URL` to your confirmed test API origin without a trailing slash and load `JAMSRPAY_API_KEY` from your secret manager. Complete [merchant onboarding](/onboarding) first.
-
-## 1. Create a payment
-
-Calculate the price on your server. [Create payment](/api/create-payment) requires a numeric `amount` and a `currency`. Replace the example order reference with your own. The optional `successUrl` and `cancelUrl` fields let you supply return destinations.
+Use Node.js 20 or newer on your server. Run this command in your project directory.
 
 ```bash
-set -euo pipefail
-: "${BASE_URL:?Set your test API origin}" "${JAMSRPAY_API_KEY:?Load your test key}"
-
-payment_id=$(curl -fsS "$BASE_URL/web/payments" \
-  -H "x-api-key: $JAMSRPAY_API_KEY" \
-  -H 'Content-Type: application/json' \
-  -d '{"amount":50,"currency":"USD","orderId":"demo-1042"}' |
-  jq -er '.id | strings | select(length > 0)')
-echo "$payment_id"
+npm install @jamsrpay/sdk
 ```
 
-Save the returned ID immediately. Both creation operations return `id` and `message`. If a request times out, investigate the first attempt before submitting another. Scalar specifies no idempotency key.
+## 2. Check the sandbox connection
 
-## 2. Offer available assets
+Save this as `assets.mjs` and run `node assets.mjs`. No credentials are required.
 
-Read [the payment](/api/get-payment) and show its accepted currencies. Preserve the network suffix when the customer chooses a token.
+```js
+import { JamsrPay } from "@jamsrpay/sdk";
 
-```bash
-payment=$(curl -fsS "$BASE_URL/web/payments/$payment_id")
-jq '.acceptedCurrencies' <<< "$payment"
+const client = new JamsrPay({ environment: "sandbox" });
+const assets = await client.assets.list();
+console.table(assets.map(({ id, name, status }) => ({ id, name, status })));
 ```
 
-## 3. Create the invoice
+You should see a table with asset IDs such as BTC and USDT. For a custom checkout, fetch the [asset and network pairs enabled for your store](/currencies) before presenting choices.
 
-Replace the example selection with an entry from the previous response. This check stops the script if the payment excludes that asset.
+## 3. Create a hosted checkout
 
-```bash
-asset=USDT_TRC20
-jq -e --arg asset "$asset" '.acceptedCurrencies | index($asset) != null' \
-  <<< "$payment" >/dev/null
-body=$(jq -nc --arg id "$payment_id" --arg asset "$asset" \
-  '{paymentId:$id,paymentCurrency:$asset}')
-invoice_id=$(curl -fsS "$BASE_URL/web/invoices" \
-  -H 'Content-Type: application/json' -d "$body" |
-  jq -er '.id | strings | select(length > 0)')
-echo "$invoice_id"
+Complete [sandbox onboarding](/onboarding). Load your test key as `JAMSRPAY_API_KEY` on the server. Save the following as `checkout.mjs` and run `node checkout.mjs`.
+
+```js
+import { JamsrPay } from "@jamsrpay/sdk";
+
+const apiKey = process.env.JAMSRPAY_API_KEY;
+if (!apiKey?.startsWith("apisec_test_")) {
+  throw new Error("Set a JamsrPay sandbox API key");
+}
+const client = new JamsrPay({ environment: "sandbox", apiKey });
+const orderId = "demo-1042";
+
+const intent = await client.paymentIntents.create({
+  pricingAmount: "50.00",
+  pricingCurrency: "USD",
+  externalId: orderId,
+  paymentTitle: "Sandbox order 1042"
+}, { idempotencyKey: "checkout-" + orderId });
+
+console.log(intent.id, intent.checkoutUrl);
 ```
 
-Store the invoice ID against the same order. Use it for [invoice lookups](/api/get-invoice).
+Use a unique order ID for each new purchase. Reuse the same idempotency key only when retrying the same request. Send the price as a decimal string. You can also set prices in [USDT, BTC, or another supported currency](/currencies).
 
-## 4. Display payment instructions
+## 4. Test the customer experience
 
-```bash
-curl -fsS "$BASE_URL/web/invoices/$invoice_id" |
-  jq '{id,status,address,paymentCurrency,payableAmount,dueAmount,validTill,isExpired}'
+Save the intent ID with your order and open the returned checkout URL. Choose an enabled asset and test network. Check the invoice amount, address, and expiry. Use only test funds for that network.
+
+For hosted checkout, let JamsrPay handle the selection. For a custom screen, call [create invoice for a payment intent](/api/create-invoice-for-payment) after the customer selects an asset and network. If you already know both when the order starts, you can [create an invoice directly](/api/create-invoice) instead.
+
+## 5. Verify the result
+
+To check the saved intent without creating another checkout, save the following as `status.mjs` and run `node status.mjs YOUR_INTENT_ID`.
+
+```js
+import { JamsrPay } from "@jamsrpay/sdk";
+
+const client = new JamsrPay({ environment: "sandbox" });
+const current = await client.paymentIntents.get(process.argv[2]);
+console.log(current.status);
 ```
 
-For a new, unexpired pending invoice, show the address, asset, network, exact amount, and expiry time together. Preserve decimal strings without rounding. Refresh from the server before showing a returning customer what remains due.
-
-Follow the [invoice lifecycle](/lifecycle) to decide when to release the order.
+Use a [verified webhook](/webhooks) to obtain the invoice ID. Retrieve the invoice on your server and follow the [payment lifecycle](/lifecycle) before marking the test order complete.

@@ -3,20 +3,39 @@ title: "Webhooks and status checks"
 description: "Keep orders up to date even when customers leave checkout."
 ---
 
-<Note>
-The [Scalar specification](https://api.jamsrpay.com/scalar) defines no webhook events, callback schema, signing procedure, or delivery policy. Confirm these details with JamsrPay before enabling a receiver.
-</Note>
+## SDK webhook events
 
-## Check open invoices
+If you use an [official SDK or plugin](/integrations), follow the [SDK webhook schema](https://github.com/JamsrPay/sdks/blob/main/specs/webhook-events.schema.json).
 
-Run a worker independently of the checkout page. Select open orders from your database and call [Get invoice](/api/get-invoice) with each stored invoice ID.
+| SDK event | Recommended action |
+| --- | --- |
+| `invoice.created` | Associate the invoice with your order. |
+| `invoice.payment_detected` | Show the incoming payment and wait for confirmation. |
+| `invoice.confirmation_started` | Display confirmation progress. |
+| `invoice.paid` | Fetch the invoice and verify the store, order reference, amount, and currency before fulfilling once. |
+| `invoice.expired` | Stop displaying payment instructions and review any incoming funds. |
 
-- On a successful read, save the status and observation time. Apply the [fulfillment checks](/lifecycle) to the latest response.
-- On a timeout or temporary failure, keep the last known state. Increase the delay between retries and add jitter so workers avoid retrying together.
-- Stop routine checks after verified settlement. Move expired invoices with incoming transfers and repeated lookup failures to a review queue.
+Pass the original request body, headers, and webhook signing secret to the SDK verifier before parsing the payload. Re-encoding JSON can change the signed bytes. Reject failed verification and deduplicate verified deliveries using `Webhook-Id`.
 
-## Add a receiver when configured
+See the [TypeScript verification example](https://github.com/JamsrPay/sdks/tree/main/packages/typescript#webhook-signature-verification) and [signature test fixtures](https://github.com/JamsrPay/sdks/blob/main/fixtures/webhook-signatures.json).
 
-Obtain the event list, sample payload, signature and replay rules, expected acknowledgment, and retry schedule for your account. Test an invalid signature and a duplicate delivery before launch.
+## Verify a delivery in JavaScript
 
-After verification, match the notification to a known order and queue a fresh invoice lookup. Use the same fulfillment logic as the worker. This lets a delayed notification trigger a check without rolling an order back to an older state.
+Use the webhook signing secret for your sandbox store. Keep it separate from the API key. This example accepts a Web standard `Request` and returns a verified event to your handler.
+
+```js
+import { constructWebhookEvent } from "@jamsrpay/sdk";
+
+export async function verifyDelivery(request) {
+  const secret = process.env.JAMSRPAY_WEBHOOK_SECRET;
+  if (!secret) throw new Error("Missing webhook signing secret");
+  const rawBody = await request.text();
+  return constructWebhookEvent(rawBody, request.headers, secret);
+}
+```
+
+If verification throws, stop processing. On a verified `invoice.paid` event, use `event.data.invoiceId` to [retrieve the invoice](/api/get-invoice). Apply the [order checks](/lifecycle) before updating your database.
+
+## Recover missed updates
+
+Periodically recheck open invoices by their stored IDs. On temporary errors, keep the last known state and retry with increasing delays. Route unresolved discrepancies to manual review. A browser redirect or a disconnected event stream cannot establish payment.
