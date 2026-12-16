@@ -11,11 +11,9 @@ description: "Choose a hosted checkout, build an invoice screen, or connect a co
 | Add payments to an existing store | [Platform plugins](#platform-plugins) |
 | Let JamsrPay host checkout | Create a payment intent with an [SDK](#official-sdks) and redirect the customer to the returned checkout URL. |
 | Build a custom payment screen | Use an SDK to create a direct invoice with a selected asset and network, or create an invoice from a payment intent. |
-| Maintain a Web API integration | Follow the [cURL quickstart](/quickstart) or inspect the [example apps](#example-apps). |
+| Try the SDK without a key | Run the [sandbox quickstart](/quickstart). |
 
-<Note>
-  The SDKs and plugins use the [SDK API specification](https://github.com/JamsrPay/sdks/blob/main/specs/public.openapi.json) under `/v1`. The [Web API reference](/api/overview) covers `/web`. Keep the request fields, currency codes, and status values from the same API throughout checkout.
-</Note>
+The [official SDK specification](https://github.com/JamsrPay/sdks/blob/main/specs/public.openapi.json) uses `/v1`. Use the sandbox environment explicitly for public calls and test keys for authenticated requests.
 
 ## Official SDKs
 
@@ -39,10 +37,6 @@ Open the guide for your runtime to find installation instructions and sample cod
 3. Display live progress with the SDK’s server-sent events stream. Use [verified webhook events](/webhooks#sdk-webhook-events) and a server-side invoice lookup to decide when to fulfill.
 4. Test duplicate delivery and an expired invoice. Check that each order can be fulfilled only once.
 
-<Warning>
-  Before going live, confirm production access with JamsrPay. The public asset lookup at `GET /v1/assets` returned data on the [sandbox host](https://api-sandbox.jamsrpay.com/v1/assets) and HTTP 404 on the [production host](https://api.jamsrpay.com/v1/assets) during verification.
-</Warning>
-
 ## Platform plugins
 
 Choose your platform to check version requirements, installation steps, and webhook settings. The [plugin repository](https://github.com/JamsrPay/sdks/tree/main/plugins) includes build instructions for packaged releases.
@@ -60,7 +54,4 @@ The Shopify integration requires Shopify Payments Partner approval and certifica
 
 ## Example apps
 
-Both projects use the Web API. Check the configured test origin before running either project. The SDK sandbox may expose different routes.
-
-- [Next.js checkout](https://github.com/JamsrPay/jamsrpay-nextjs-example) — Follow the payment action in `src/actions/payment.ts` and the webhook route in `src/app/api/webhooks/route.ts`.
-- [Node.js, Express, MongoDB, and React](https://github.com/JamsrPay/jamsrpay-nodejs-example) — Trace a payment from the React client through the payment and webhook controllers in `server/src/controllers`.
+The [Next.js](https://github.com/JamsrPay/jamsrpay-nextjs-example) and [Node.js](https://github.com/JamsrPay/jamsrpay-nodejs-example) example apps use an older API. Their requests and webhook handlers are incompatible with this SDK guide. For a sandbox implementation, start with the [JavaScript quickstart](/quickstart) and [signed webhook example](/webhooks).

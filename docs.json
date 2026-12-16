@@ -1,25 +1,129 @@
 {
   "$schema": "https://mintlify.com/docs.json",
   "theme": "mint",
-  "api": {"playground":{"display":"simple"}},
-  "name": "JamsrPay",
-  "colors": {"primary":"#2D5BE6","light":"#86A6FF","dark":"#2045B8"},
-  "favicon": "/favicon.svg",
-  "logo": {"light":"/logo/light.svg","dark":"/logo/dark.svg"},
-  "navbar": {
-    "links":[{"label":"Production","href":"https://jamsrpay.com/"}],
-    "primary":{"type":"button","label":"Open sandbox","href":"https://sandbox.jamsrpay.com/"}
+  "api": {
+    "playground": {
+      "display": "simple"
+    }
   },
-  "navigation":{"tabs":[
-    {"tab":"Guides","groups":[
-      {"group":"Get started","pages":["index","onboarding","currencies","integrations","quickstart"]},
-      {"group":"Manage payments","pages":["lifecycle","webhooks","settlements"]}
-    ]},
-    {"tab":"API reference","groups":[
-      {"group":"Essentials","pages":["api/overview","api/health","api/get-config","api/get-exchange-rate"]},
-      {"group":"Payments","pages":["api/create-payment","api/get-payment"]},
-      {"group":"Invoices","pages":["api/create-invoice","api/get-invoice","api/get-invoice-config"]},
-      {"group":"Receipts","pages":["api/get-receipt"]}
-    ]}
-  ]}
+  "name": "JamsrPay",
+  "colors": {
+    "primary": "#2D5BE6",
+    "light": "#86A6FF",
+    "dark": "#2045B8"
+  },
+  "favicon": "/favicon.svg",
+  "logo": {
+    "light": "/logo/light.svg",
+    "dark": "/logo/dark.svg"
+  },
+  "navbar": {
+    "links": [
+      {
+        "label": "SDKs on GitHub",
+        "href": "https://github.com/JamsrPay/sdks"
+      }
+    ],
+    "primary": {
+      "type": "button",
+      "label": "Open sandbox",
+      "href": "https://sandbox.jamsrpay.com/"
+    }
+  },
+  "navigation": {
+    "tabs": [
+      {
+        "tab": "Guides",
+        "groups": [
+          {
+            "group": "Get started",
+            "pages": [
+              "index",
+              "onboarding",
+              "currencies",
+              "integrations",
+              "quickstart"
+            ]
+          },
+          {
+            "group": "Manage payments",
+            "pages": [
+              "lifecycle",
+              "webhooks",
+              "settlements"
+            ]
+          }
+        ]
+      },
+      {
+        "tab": "API reference",
+        "groups": [
+          {
+            "group": "Essentials",
+            "pages": [
+              "api/overview"
+            ]
+          },
+          {
+            "group": "Payment intents",
+            "pages": [
+              "api/create-payment-intent",
+              "api/get-payment-intent",
+              "api/create-invoice-for-payment"
+            ]
+          },
+          {
+            "group": "Invoices",
+            "pages": [
+              "api/create-invoice",
+              "api/get-invoice",
+              "api/stream-invoice-events"
+            ]
+          },
+          {
+            "group": "Assets",
+            "pages": [
+              "api/list-assets",
+              "api/get-asset",
+              "api/list-store-assets",
+              "api/list-store-assets-by-path"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "banner": {
+    "content": "Sandbox only. Production is temporarily closed. [Start testing →](/quickstart)"
+  },
+  "redirects": [
+    {
+      "source": "/api/create-payment",
+      "destination": "/api/create-payment-intent"
+    },
+    {
+      "source": "/api/get-payment",
+      "destination": "/api/get-payment-intent"
+    },
+    {
+      "source": "/api/get-config",
+      "destination": "/api/list-assets"
+    },
+    {
+      "source": "/api/get-exchange-rate",
+      "destination": "/api/get-invoice"
+    },
+    {
+      "source": "/api/get-invoice-config",
+      "destination": "/api/get-invoice"
+    },
+    {
+      "source": "/api/get-receipt",
+      "destination": "/api/get-invoice"
+    },
+    {
+      "source": "/api/health",
+      "destination": "/api/overview"
+    }
+  ]
 }

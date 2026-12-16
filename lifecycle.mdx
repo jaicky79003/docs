@@ -1,27 +1,46 @@
 ---
 title: "Payment lifecycle"
-description: "Use invoice status and confirmation data to decide what the customer sees and when to fulfill."
+description: "Track a hosted checkout and its invoice, then decide when to complete a test order."
 ---
 
-[Get payment](/api/get-payment) returns pricing and accepted currencies. Track progress with [Get invoice](/api/get-invoice). The API defines four `InvoiceStatus` values. The actions below are recommended store behavior. Scalar specifies no fixed transition order.
+A [payment intent](/api/get-payment-intent) records the price and checkout session. An [invoice](/api/get-invoice) tracks payment in a particular asset on a particular network. Save both IDs against your order when you use hosted checkout.
 
-| Invoice status | Checkout behavior | Order handling |
-| --- | --- | --- |
-| `Pending` | Show current instructions while the invoice is valid. | Wait for payment. |
-| `Processing` | Show confirmation progress. | Keep fulfillment on hold. |
-| `Settled` | Show completion after verifying the order. | Apply the checks below once. |
-| `Expired` | Stop showing the old address for new transfers. | Review any funds received before retrying. |
+## Payment intent status
 
-## Handle partial and unconfirmed transfers
+| Status | Recommended action |
+| --- | --- |
+| `AWAITING_PAYMENT` | Let the customer continue checkout. |
+| `SUCCEEDED` | Match the associated invoice to the order. |
+| `EXPIRED` | Stop offering this checkout. Review earlier transfers before starting another attempt. |
 
-If `isPaidPartial` is true, read `dueAmount` and inspect `unconfirmedDueAmount` before asking for more. For example, a customer might have sent the balance while the second transaction still awaits confirmation. If `unconfirmedIsFullPaid` is true, show a waiting message to prevent a duplicate transfer.
+## Invoice status
 
-Use `transactions[].confirmations`, `transactions[].isConfirmed`, and `requiredConfirmations` for progress. Respect `validTill` and `isExpired`. If funds arrive after expiry, preserve the transaction IDs for manual review.
+| Status | Recommended action |
+| --- | --- |
+| `AWAITING_PAYMENT` | Show the address, asset, network, and remaining amount when available. |
+| `CONFIRMING` | Show confirmation progress and hold fulfillment. |
+| `PAID` | Verify the invoice against your order before completing it. |
+| `EXPIRED` | Hide the payment instructions and review any funds received. |
 
-## Fulfill once
+The optional SDK field `additionalStatus` gives more context. For `PARTIALLY_PAID`, check `amounts.due` and pending confirmations before asking for another transfer. Route `OVERPAID` and `MARKED_PAID` to manual review.
 
-1. Fetch the invoice on your server using the ID saved at creation. Compare the ID, input amount, input currency, and payment currency with your records. Check `merchantOrderId` when present.
-2. Require `Settled` and `isFullPaid` before automatic fulfillment. Hold conflicting data for review.
-3. Record fulfillment and queue delivery in one database transaction with a unique constraint on the order ID. This protects against concurrent checks and multiple attempts for one order.
+## Show progress
 
-A browser redirect alone cannot establish payment. Keep checking open orders through your [background worker](/webhooks).
+Use the [invoice event stream](/api/stream-invoice-events) to update a checkout screen. In this example, `client` is your sandbox SDK client and `invoiceId` is the saved invoice ID.
+
+```js
+for await (const update of client.invoices.streamEvents(invoiceId)) {
+  console.log(update.status, update.paidAmount?.display);
+  if (["PAID", "EXPIRED"].includes(update.status)) break;
+}
+```
+
+If the stream disconnects, fetch the latest invoice. Use [signed webhooks](/webhooks) for updates after the customer leaves checkout.
+
+## Complete an order once
+
+1. Retrieve the invoice on your server. Match its ID, `storeId`, asset, network, and original price to the saved order. For hosted checkout, check `paymentIntent.id` and the order reference if supplied.
+2. Require `PAID` and review any discrepancy or missing evidence. A redirect alone cannot prove payment.
+3. Record completion and queue fulfillment in one database transaction with a unique constraint on the order ID. Repeated deliveries should leave the order unchanged.
+
+[Reconcile the transfer](/settlements) to confirm your test records agree.

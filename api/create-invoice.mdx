@@ -1,4 +1,6 @@
 ---
-title: Create invoice
-openapi: openapi.json POST /web/invoices
+title: "Create invoice"
+openapi: openapi.json POST /v1/invoices
 ---
+
+The [official SDK](https://github.com/JamsrPay/sdks/blob/main/packages/typescript/src/resources/invoices.ts) requires a test API key for direct invoice creation. Send it in the `x-api-key` header. The upstream schema omits this header on this operation.
