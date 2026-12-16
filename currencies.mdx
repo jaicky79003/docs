@@ -1,0 +1,29 @@
+---
+title: "Supported currencies and networks"
+description: "Choose a currency for your prices and show customers the crypto networks available for their order."
+---
+
+You can price an invoice in USD, USDT, BTC, or another supported currency. The customer pays in crypto. For example, if a store accepts USDT on both Ethereum and TRON, the customer must send funds on the network selected at checkout.
+
+## Web API payment options
+
+These options were enabled in the [Web API configuration](https://api.jamsrpay.com/web/config) when this guide was updated. Availability can change. At checkout, use the [payment’s accepted currencies](/api/get-payment) and exclude disabled assets.
+
+| Network | Assets | Web API currency codes |
+| --- | --- | --- |
+| Bitcoin | BTC | `BTC` |
+| Ethereum | ETH, USDT, USDC, EURC, DAI, SHIBA | `ETH`, `USDT_ERC20`, `USDC_ERC20`, `EURC_ERC20`, `DAI_ERC20`, `SHIBA_ERC20` |
+| TRON | TRX, USDT | `TRX`, `USDT_TRC20` |
+| BNB Smart Chain | BNB, USDT, USDC, BUSD, DAI | `BNB`, `USDT_BEP20`, `USDC_BEP20`, `BUSD_BEP20`, `DAI_BEP20` |
+| Solana | SOL | `SOL` |
+| Litecoin | LTC | `LTC` |
+
+## Fiat pricing
+
+The Web API also supports pricing in CAD, CHF, EUR, GBP, HKD, ILS, INR, JPY, PHP, and USD. Pass the pricing code as `currency` when you [create the payment](/api/create-payment). Use the customer’s selected crypto code as `paymentCurrency` when you [create the invoice](/api/create-invoice).
+
+## SDK asset discovery
+
+The [official SDKs](/integrations) use separate asset and network IDs. Query the store’s assets for your environment before offering a selection. The [sandbox asset list](https://api-sandbox.jamsrpay.com/v1/assets) shows the sandbox catalog. Individual stores may accept a subset.
+
+For example, the TypeScript SDK uses `AssetId.USDT` with `NetworkId.TRON_MAINNET` for USDT on TRON. The combined code `USDT_TRC20` belongs to the Web API.

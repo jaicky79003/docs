@@ -7,6 +7,10 @@ This example prices an order at 50 USD. A **payment** records that price. An **i
 
 If the payment accepts USDT on TRON, use `USDT_TRC20` to create the invoice. Display the invoice’s `payableAmount` in USDT instead of assuming the customer owes 50 tokens.
 
+<Note>
+  This guide uses the Web API (`/web`). For hosted checkout, plugins, or an SDK using `/v1`, follow the [integration guide](/integrations). Confirm your Web API test origin before running these commands. The SDK sandbox does not currently serve the Web API configuration route.
+</Note>
+
 Run these commands in one Bash session with cURL and jq. Set `BASE_URL` to your confirmed test API origin without a trailing slash and load `JAMSRPAY_API_KEY` from your secret manager. Complete [merchant onboarding](/onboarding) first.
 
 ## 1. Create a payment

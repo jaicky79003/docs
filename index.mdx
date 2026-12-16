@@ -10,10 +10,24 @@ You can price invoices in any supported fiat currency or cryptocurrency, includi
   <Card title="Set up your store" img="/images/store.svg" href="/onboarding" cta="Start merchant onboarding">
     Choose where to receive funds, prepare your API key, and plan your first test order.
   </Card>
-  <Card title="Integrate JamsrPay" img="/images/integration.svg" href="/quickstart" cta="Build a checkout">
-    Create a payment for a 50 USD order and display the customer’s invoice using the API.
+  <Card title="Integrate JamsrPay" img="/images/integration.svg" href="/integrations" cta="Explore integrations">
+    Choose an SDK, install a platform plugin, or follow a Web API example.
   </Card>
 </Columns>
+
+## Supported currencies and networks
+
+<ul className="jp-assets not-prose" aria-label="Featured cryptocurrencies">
+  <li><img src="/images/assets/btc.svg" alt="" width="32" height="32" />BTC</li>
+  <li><img src="/images/assets/eth.svg" alt="" width="32" height="32" />ETH</li>
+  <li><img src="/images/assets/usdt.svg" alt="" width="32" height="32" />USDT</li>
+  <li><img src="/images/assets/usdc.svg" alt="" width="32" height="32" />USDC</li>
+  <li><img src="/images/assets/sol.svg" alt="" width="32" height="32" />SOL</li>
+  <li><img src="/images/assets/trx.svg" alt="" width="32" height="32" />TRX</li>
+  <li><img src="/images/assets/bnb.svg" alt="" width="32" height="32" />BNB</li>
+</ul>
+
+[View all supported currencies and networks →](/currencies)
 
 ## How JamsrPay works
 
@@ -80,6 +94,23 @@ You can price invoices in any supported fiat currency or cryptocurrency, includi
   </li>
 </ol>
 
+## Why JamsrPay?
+
+<Columns cols={2}>
+  <Card title="Non-custodial payments" icon="wallet" href="/settlements">
+    Receive funds directly in your wallet and match each transfer to an order.
+  </Card>
+  <Card title="Multiple networks" icon="network-wired" href="/currencies">
+    Offer customers a choice of networks for assets such as USDT.
+  </Card>
+  <Card title="Flexible pricing" icon="tags" href="/api/create-payment">
+    Keep your catalog in fiat or set prices directly in crypto.
+  </Card>
+  <Card title="Checkout options" icon="code" href="/integrations">
+    Use a commerce plugin, send customers to hosted checkout, or build your own payment screen.
+  </Card>
+</Columns>
+
 ## Manage payments
 
 | If you need to… | Read the guide |
@@ -88,4 +119,9 @@ You can price invoices in any supported fiat currency or cryptocurrency, includi
 | Track an order after the customer closes checkout | [Webhooks and status checks](/webhooks) |
 | Match a customer's payment to a wallet deposit | [Settlement reconciliation](/settlements) |
 
-For authentication details, request fields, and response formats, see the [API reference](/api/overview).
+## Developer resources
+
+- [Web API quickstart](/quickstart) — Create a payment and display an invoice with cURL.
+- [Example apps](/integrations#example-apps) — Explore checkout and webhook code in Next.js or Node.js.
+- [Web API reference](/api/overview) — Look up authentication, request fields, and responses.
+- [Sandbox](https://sandbox.jamsrpay.com/) — Set up a test account before going live.

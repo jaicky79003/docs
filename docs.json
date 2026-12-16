@@ -12,7 +12,7 @@
   },
   "navigation":{"tabs":[
     {"tab":"Guides","groups":[
-      {"group":"Get started","pages":["index","onboarding","quickstart"]},
+      {"group":"Get started","pages":["index","onboarding","currencies","integrations","quickstart"]},
       {"group":"Manage payments","pages":["lifecycle","webhooks","settlements"]}
     ]},
     {"tab":"API reference","groups":[
