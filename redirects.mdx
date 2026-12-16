@@ -1,0 +1,27 @@
+---
+title: "Handle checkout redirects"
+description: "Return customers to your store and display a payment result verified by your server."
+---
+
+## Set a return destination
+
+Set `redirectUrl` when creating a payment intent with the JavaScript SDK. Use an HTTPS page on your own site. In the following example, replace the sample domain and order reference with your own values. Initialize `client` as shown in the [quickstart](/quickstart).
+
+```js
+const intent = await client.paymentIntents.create({
+  externalId: "demo-1025",
+  pricingAmount: "25.00",
+  pricingCurrency: "EUR",
+  redirectUrl: "https://example.com/orders/demo-1025/return"
+});
+```
+
+Save `intent.id` with the order before directing the customer to `intent.checkoutUrl`. The checkout URL opens JamsrPay. The redirect URL brings the customer back to your site.
+
+## Handle the return
+
+1. Identify the order from your own records and verify the customer has permission to view it.
+2. Retrieve the [payment intent](/api/get-payment-intent) using its saved ID. Verify the associated [invoice](/api/get-invoice) before fulfillment.
+3. Show the current result. If confirmation is still pending, show a progress message and refresh the status.
+
+Keep [webhook processing](/webhooks) independent of the browser. Test closing the checkout tab, reloading the return page, and visiting it before payment. None of these actions should fulfill an order on their own.

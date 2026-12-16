@@ -1,0 +1,27 @@
+---
+title: "Test a payment"
+description: "Walk through checkout as a customer, then check the result as the merchant."
+---
+
+<Warning>Use a test wallet and test funds on the exact network shown on the invoice. Stop if the network is missing or unfamiliar.</Warning>
+
+## As the customer
+
+1. Open a [payment link](/payment-links) or the checkout URL returned by the [SDK](/quickstart).
+2. Check the store and price. Choose an available asset and test network.
+3. Check the payment amount, address, and deadline on the invoice. If you need test coins, use the selected network’s official test faucet where available.
+4. Send the displayed amount from your test wallet. Keep the transaction hash and invoice ID for reconciliation.
+5. Wait for confirmations. Avoid sending a second payment while the first transfer is still being confirmed.
+
+## As the merchant
+
+Open **Payment Intents** in the same store for hosted checkout. Match the checkout to your test order using its reference or saved ID. Compare the price, currency, and payment progress with your records.
+
+| What you see | What to check |
+| --- | --- |
+| No payment option | Review the store’s [accepted currencies](/accepted-currencies) and network filters. |
+| Transfer sent but still pending | Check the transaction on the selected test network and allow time for confirmations. |
+| Expired invoice | Review any incoming transfer before starting another checkout. |
+| Paid invoice but no order update | Check [webhook delivery](/webhook-setup) and match the order reference. |
+
+See [Payment lifecycle](/lifecycle) for the exact API status values and [Invoice reconciliation](/settlements) to compare amounts.

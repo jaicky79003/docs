@@ -1,25 +1,35 @@
 ---
-title: "Merchant onboarding"
-description: "Prepare a sandbox store for your first test payment."
+title: "Set up your first store"
+sidebarTitle: "Account and store setup"
+description: "Create a sandbox account, choose a store, and decide how you want to accept your first payment."
 ---
 
-## Prepare your account
+## Create or select a store
 
-1. Open the [JamsrPay sandbox](https://sandbox.jamsrpay.com/) and sign in or register. Select your test store and record its store ID.
-2. Check the [assets and networks](/currencies) available to the store. Choose a test network for which you have test funds.
-3. Obtain a sandbox API key beginning with `apisec_test_`. Store it in your backend secret manager. Keep it out of browser code, source control, and logs.
-4. If you receive [webhooks](/webhooks), configure your receiver and store the sandbox signing secret separately.
+1. Open the [JamsrPay sandbox](https://sandbox.jamsrpay.com/). Register with your email address or sign in. Complete email verification if prompted.
+2. If you are setting up your first store, follow the setup prompts. Choose a recognizable name, such as **Demo shop**, and enter the requested business details.
+3. Check the store name at the top of the dashboard sidebar. If you manage multiple stores, select the one you want to test before changing its settings.
+4. Open **Store Settings** and [choose accepted currencies](/accepted-currencies). Start with one asset and test network for which you have test funds.
 
-<Warning>Use only sandbox credentials, test wallets, and test funds. Never send real funds to a sandbox invoice.</Warning>
+## Choose your next step
 
-## Choose a checkout
+<Columns cols={2}>
+  <Card title="Collect a payment without code" icon="link" href="/payment-links">
+    Create a link and open it as a customer to check the amount and currency.
+  </Card>
+  <Card title="Connect a store or app" icon="code" href="/integrations">
+    Choose a plugin or SDK and follow the setup guide for your platform.
+  </Card>
+</Columns>
 
-- **Hosted checkout** — Follow the [SDK quickstart](/quickstart) to let customers choose an asset and network.
-- **Custom checkout** — Use [store assets](/api/list-store-assets-by-path) and [invoices](/api/create-invoice) to control the payment screen.
-- **Commerce platform** — Find your [platform plugin](/integrations#platform-plugins) and configure it for testing.
+## Find your way around the dashboard
 
-## Check your order handling
+| Task | Where to start |
+| --- | --- |
+| Change which coins appear at checkout | [Store Settings → Accepted Currencies](/accepted-currencies) |
+| Check where funds are received | [Payout Wallets](/wallets) |
+| Review a checkout attempt | [Payment Intents](/test-payment) |
+| Connect your backend | [Developers → API Keys](/api-keys) |
+| Receive payment updates | [Developers → Webhooks](/webhook-setup) |
 
-Test a completed payment, a partial transfer, and an expired invoice where supported. Close the checkout before confirmation to verify your backend still receives updates. Replay a verified event in your test harness and confirm the order completes only once.
-
-Finish by [matching the invoice to the test order](/settlements).
+<Warning>Use test credentials, test wallets, and test funds in the sandbox. Never send real funds to a sandbox invoice.</Warning>

@@ -1,0 +1,31 @@
+---
+title: "Create a sandbox API key"
+sidebarTitle: "Create an API key"
+description: "Connect a server or plugin to the correct test store and manage its access."
+---
+
+A server uses an API key to create payments. A webhook signing secret verifies incoming notifications. Keep these two credentials separate.
+
+## Generate a key
+
+1. Select the test store in the [sandbox](https://sandbox.jamsrpay.com/). Under **Developers**, open **API Keys**.
+2. Open **Create API Key**. In **Label**, enter a name you will recognize later, such as **Demo shop checkout**.
+3. Leave **Enabled** on if the integration should be able to use the key immediately. Select **Save Changes**.
+4. Copy the **Secret Key** while it is visible. Confirm that it starts with `apisec_test_` and save it in your server’s secret manager.
+5. Check that the saved key shows **Enabled**. Follow the [SDK quickstart](/quickstart) to make a test request.
+
+<Warning>The dashboard displays the full secret only once. Use your own test key. Never paste credentials into browser code, screenshots, or support messages.</Warning>
+
+<iframe
+  className="w-full aspect-video rounded-xl"
+  src="https://www.youtube-nocookie.com/embed/tX-9qnuIqsY"
+  title="Create a JamsrPay API key for a test store"
+  loading="lazy"
+  allowFullScreen
+/>
+
+[Watch on YouTube](https://www.youtube.com/watch?v=tX-9qnuIqsY) · [See the creation form at 0:15](https://www.youtube.com/watch?v=tX-9qnuIqsY&t=15s)
+
+## Manage access
+
+Open a saved key to check its label, status, and last rotation. Use **Edit** to change the label or enabled state. Use **Rotate** when replacing a secret and update the integration that uses it. **Revoke API Key** permanently removes access for that key. Check which services depend on it first.

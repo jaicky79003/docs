@@ -1,0 +1,31 @@
+---
+title: "Choose a checkout flow"
+description: "Decide who displays the payment screen and when the asset and network are selected."
+---
+
+| Customer experience | Integration |
+| --- | --- |
+| Receive a link by email or chat | [Create a payment link](/payment-links) in the dashboard. |
+| Choose an asset on a JamsrPay page | [Create a payment intent](/api/create-payment-intent) and open its checkout URL. |
+| Choose an asset inside your app | List [store assets](/api/list-store-assets-by-path) and [create an invoice for the intent](/api/create-invoice-for-payment). |
+| Pay in a specific asset and network | [Create an invoice directly](/api/create-invoice) with a supported pair and the order price. |
+
+## Display a custom invoice
+
+This example continues from the [SDK quickstart](/quickstart). Run it on the server after the customer makes a selection in your app. Pass the saved intent and the customer’s chosen pair. Use the intent ID linked to your order.
+
+```js
+async function selectPaymentMethod(client, intent, assetId, networkId) {
+  const pairs = await client.storeAssets.list(intent.storeId);
+  const enabled = pairs.some(
+    pair => pair.assetId === assetId && pair.networkId === networkId
+  );
+  if (!enabled) throw new Error("Choose an enabled asset and network");
+
+  return client.invoices.createForPayment(intent.id, { assetId, networkId });
+}
+```
+
+Save the returned invoice ID. Display the asset, network, invoice address, payable amount, and expiry. If required details are missing, refresh the invoice before showing payment instructions.
+
+Use [invoice events](/api/stream-invoice-events) for progress and [verified webhooks](/webhooks) for backend updates.

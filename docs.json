@@ -39,18 +39,51 @@
             "group": "Get started",
             "pages": [
               "index",
-              "onboarding",
-              "currencies",
-              "integrations",
-              "quickstart"
+              "onboarding"
             ]
           },
           {
-            "group": "Manage payments",
+            "group": "Set up your store",
             "pages": [
+              "accepted-currencies",
+              "currencies",
+              "wallets"
+            ]
+          },
+          {
+            "group": "Accept payments",
+            "pages": [
+              "payment-links",
+              "test-payment",
               "lifecycle",
-              "webhooks",
               "settlements"
+            ]
+          },
+          {
+            "group": "Dashboard tools",
+            "pages": [
+              "api-keys",
+              "webhook-setup"
+            ]
+          }
+        ]
+      },
+      {
+        "tab": "Developers",
+        "groups": [
+          {
+            "group": "Integrate JamsrPay",
+            "pages": [
+              "integrations",
+              "quickstart",
+              "checkout-options"
+            ]
+          },
+          {
+            "group": "Payment updates",
+            "pages": [
+              "webhooks",
+              "redirects"
             ]
           }
         ]
