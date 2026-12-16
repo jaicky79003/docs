@@ -46,6 +46,8 @@
             "group": "Set up your store",
             "pages": [
               "accepted-currencies",
+              "api-keys",
+              "webhook-setup",
               "currencies",
               "wallets"
             ]
@@ -57,13 +59,6 @@
               "test-payment",
               "lifecycle",
               "settlements"
-            ]
-          },
-          {
-            "group": "Dashboard tools",
-            "pages": [
-              "api-keys",
-              "webhook-setup"
             ]
           }
         ]
