@@ -48,7 +48,6 @@
               "accepted-currencies",
               "api-keys",
               "webhook-setup",
-              "currencies",
               "wallets"
             ]
           },
@@ -71,6 +70,7 @@
             "pages": [
               "integrations",
               "quickstart",
+              "currencies",
               "checkout-options"
             ]
           },
