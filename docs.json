@@ -93,9 +93,6 @@
       }
     ]
   },
-  "banner": {
-    "content": "Sandbox only. Production is temporarily closed. [Start testing →](/quickstart)"
-  },
   "redirects": [
     {
       "source": "/api/create-payment",

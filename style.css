@@ -86,8 +86,8 @@ ol.jp-flow > li:not(:last-child)::after {
 }
 
 ul.jp-assets {
-  display: flex;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
   gap: 14px 8px;
   margin: 1.25rem 0;
   padding: 0;
@@ -95,7 +95,6 @@ ul.jp-assets {
 }
 ul.jp-assets > li {
   display: grid;
-  flex: 1 0 62px;
   justify-items: center;
   gap: 7px;
   margin: 0;
@@ -109,4 +108,9 @@ ul.jp-assets img {
   object-fit: contain;
   margin: 0;
   border-radius: 50%;
+}
+@media (max-width: 639px) {
+  ul.jp-assets {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
 }

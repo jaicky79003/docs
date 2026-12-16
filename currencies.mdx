@@ -5,7 +5,7 @@ description: "Set your price in fiat or crypto, then let the customer choose a p
 
 ## Pricing currencies
 
-Use `pricingCurrency` in the JavaScript SDK to set the unit of your price. For example, `pricingAmount: "50.00"` with `pricingCurrency: "USD"` prices the order in dollars. The customer can pay in USDT if your store accepts it. You can also price the order directly in USDT or BTC.
+In the JavaScript SDK, set the invoice amount with `pricingAmount` and choose the currency with `pricingCurrency`. For example, use `pricingAmount: "75.50"` and `pricingCurrency: "EUR"` to issue an invoice for €75.50. You can also price the invoice in USD or USDT. The cryptocurrency your customer sends can differ from the invoice currency.
 
 | Type | Currency IDs |
 | --- | --- |
