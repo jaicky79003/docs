@@ -1,16 +1,32 @@
 ---
-title: "Accept crypto with JamsrPay"
+title: "JamsrPay Crypto Payment Gateway"
 sidebarTitle: "Overview"
-description: "Price an order in fiat or crypto, let the customer choose a network, and track the transfer to settlement."
+description: "Accept cryptocurrency payments on your website or app and receive funds directly in your wallet."
 ---
 
-A **payment** records the price of an order. An **invoice** gives the customer an address, an amount to send, and a deadline for a specific crypto asset. Keep both IDs alongside your order number.
+With JamsrPay, you can keep your prices in a familiar currency like USD or EUR while customers pay in crypto. At checkout, customers choose from the assets and networks your store accepts, such as Bitcoin or USDT on TRON.
 
-For example, you can price an order at 50 USD. If the payment accepts USDT on TRON, create an invoice with `USDT_TRC20`. Show the customer the invoice’s `payableAmount` in that asset. The USD price alone cannot tell them how much to send.
+<Columns cols={2}>
+  <Card title="Set up your store" img="/images/store.svg" href="/onboarding" cta="Start merchant onboarding">
+    Choose where to receive funds, prepare your API key, and plan your first test order.
+  </Card>
+  <Card title="Integrate JamsrPay" img="/images/integration.svg" href="/quickstart" cta="Build a checkout">
+    Create a payment for a 50 USD order and display the customer’s invoice using the API.
+  </Card>
+</Columns>
 
-<CardGroup cols={2}>
-  <Card title="Set up your store" icon="store" href="/onboarding">Prepare wallet destinations and separate test credentials from live keys.</Card>
-  <Card title="Build a checkout" icon="code" href="/quickstart">Create a payment and invoice with cURL.</Card>
-  <Card title="Decide when to fulfill" icon="list-check" href="/lifecycle">Handle confirmations, partial transfers, and expiry.</Card>
-  <Card title="Reconcile transfers" icon="wallet" href="/settlements">Match invoice records to wallet activity.</Card>
-</CardGroup>
+## How a payment works
+
+1. **Your store sets the price.** When a customer checks out, your server sends the order amount and currency to JamsrPay.
+2. **The customer pays from their wallet.** After they choose an asset and network, JamsrPay creates an invoice. Your checkout displays the exact amount to send, the destination address, and the payment deadline.
+3. **Your store verifies the payment.** JamsrPay tracks the transfer and network confirmations. Your server checks that the invoice has settled in full before releasing the order.
+
+## Manage payments
+
+| If you need to… | Read the guide |
+| --- | --- |
+| Decide what to do when a customer sends only part of the amount | [Payment lifecycle](/lifecycle) |
+| Track an order after the customer closes checkout | [Webhooks and status checks](/webhooks) |
+| Match a customer's payment to a wallet deposit | [Settlement reconciliation](/settlements) |
+
+For authentication details, request fields, and response formats, see the [API reference](/api/overview).

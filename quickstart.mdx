@@ -3,6 +3,10 @@ title: "Build a checkout"
 description: "Create a payment, choose an accepted currency, and display a live invoice."
 ---
 
+This example prices an order at 50 USD. A **payment** records that price. An **invoice** tells the customer how much crypto to send, where to send it, and when the payment is due. Save both IDs with your order number.
+
+If the payment accepts USDT on TRON, use `USDT_TRC20` to create the invoice. Display the invoice’s `payableAmount` in USDT instead of assuming the customer owes 50 tokens.
+
 Run these commands in one Bash session with cURL and jq. Set `BASE_URL` to your confirmed test API origin without a trailing slash and load `JAMSRPAY_API_KEY` from your secret manager. Complete [merchant onboarding](/onboarding) first.
 
 ## 1. Create a payment
