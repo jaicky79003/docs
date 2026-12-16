@@ -1,0 +1,22 @@
+---
+title: "Webhooks and status checks"
+description: "Keep orders up to date even when customers leave checkout."
+---
+
+<Note>
+The [Scalar specification](https://api.jamsrpay.com/scalar) defines no webhook events, callback schema, signing procedure, or delivery policy. Confirm these details with JamsrPay before enabling a receiver.
+</Note>
+
+## Check open invoices
+
+Run a worker independently of the checkout page. Select open orders from your database and call [Get invoice](/api/get-invoice) with each stored invoice ID.
+
+- On a successful read, save the status and observation time. Apply the [fulfillment checks](/lifecycle) to the latest response.
+- On a timeout or temporary failure, keep the last known state. Increase the delay between retries and add jitter so workers avoid retrying together.
+- Stop routine checks after verified settlement. Move expired invoices with incoming transfers and repeated lookup failures to a review queue.
+
+## Add a receiver when configured
+
+Obtain the event list, sample payload, signature and replay rules, expected acknowledgment, and retry schedule for your account. Test an invalid signature and a duplicate delivery before launch.
+
+After verification, match the notification to a known order and queue a fresh invoice lookup. Use the same fulfillment logic as the worker. This lets a delayed notification trigger a check without rolling an order back to an older state.

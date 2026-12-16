@@ -1,0 +1,1030 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "JamsrPay web API",
+    "version": "0.1.0"
+  },
+  "paths": {
+    "/web/config": {
+      "get": {
+        "tags": [
+          "Currency"
+        ],
+        "summary": "Get Config",
+        "operationId": "get_config",
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GetConfigResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/web/exchange-rate/{id}": {
+      "get": {
+        "tags": [
+          "Exchange Rate"
+        ],
+        "summary": "Get Exchange Rate",
+        "operationId": "get_exchange_rate",
+        "parameters": [
+          {
+            "name": "from",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "$ref": "#/components/schemas/InvoiceInputCurrency"
+            }
+          },
+          {
+            "name": "to",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "$ref": "#/components/schemas/InvoicePaymentCurrency"
+            }
+          },
+          {
+            "name": "amount",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GetExchangeRateResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/web/health": {
+      "get": {
+        "tags": [
+          "HealthCheck"
+        ],
+        "summary": "Health check",
+        "operationId": "health_checker_handler",
+        "responses": {
+          "200": {
+            "description": "HealthCheck"
+          }
+        }
+      }
+    },
+    "/web/invoices": {
+      "post": {
+        "tags": [
+          "Invoice"
+        ],
+        "summary": "Create Invoice",
+        "operationId": "create_invoice",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateInvoicePayload"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Invoice Created",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CreateInvoiceResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/web/invoices/{id}": {
+      "get": {
+        "tags": [
+          "Invoice"
+        ],
+        "summary": "Get Invoice",
+        "operationId": "get_invoice",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "description": "Invoice ID",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "maxLength": 24,
+              "minLength": 24
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GetInvoiceResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/web/invoices/{id}/config": {
+      "get": {
+        "tags": [
+          "Invoice"
+        ],
+        "summary": "Get Invoice Config",
+        "operationId": "get_invoice_config",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "description": "Invoice ID",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "maxLength": 24,
+              "minLength": 24
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GetInvoiceConfigResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/web/payments": {
+      "post": {
+        "tags": [
+          "Payment"
+        ],
+        "summary": "Create Payment",
+        "operationId": "create_payment",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreatePaymentPayload"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Payment Created",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CreatePaymentResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ]
+      }
+    },
+    "/web/payments/{id}": {
+      "get": {
+        "tags": [
+          "Payment"
+        ],
+        "summary": "Get Payment",
+        "operationId": "get_payment",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GetPaymentResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/web/receipts/{id}": {
+      "get": {
+        "tags": [
+          "Receipt"
+        ],
+        "summary": "Get Receipt",
+        "operationId": "get_receipt",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "description": "Invoice ID",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "maxLength": 24,
+              "minLength": 24
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GetReceiptResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "CreateInvoicePayload": {
+        "type": "object",
+        "required": [
+          "paymentCurrency",
+          "paymentId"
+        ],
+        "properties": {
+          "paymentCurrency": {
+            "$ref": "#/components/schemas/InvoicePaymentCurrency"
+          },
+          "paymentId": {
+            "type": "string"
+          }
+        }
+      },
+      "CreateInvoiceResponse": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/ResponseMessage"
+          },
+          {
+            "type": "object",
+            "required": [
+              "id"
+            ],
+            "properties": {
+              "id": {
+                "type": "string"
+              }
+            }
+          }
+        ]
+      },
+      "CreatePaymentPayload": {
+        "type": "object",
+        "required": [
+          "currency",
+          "amount"
+        ],
+        "properties": {
+          "amount": {
+            "type": "number",
+            "format": "double"
+          },
+          "cancelUrl": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "currency": {
+            "$ref": "#/components/schemas/InvoiceInputCurrency"
+          },
+          "orderId": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "successUrl": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        }
+      },
+      "CreatePaymentResponse": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/ResponseMessage"
+          },
+          {
+            "type": "object",
+            "required": [
+              "id"
+            ],
+            "properties": {
+              "id": {
+                "type": "string"
+              }
+            }
+          }
+        ]
+      },
+      "CryptoCurrency": {
+        "type": "string",
+        "enum": [
+          "BNB",
+          "BTC",
+          "ETH",
+          "LTC",
+          "TRX",
+          "USDT_ERC20",
+          "USDT_TRC20",
+          "USDC_ERC20",
+          "EURC_ERC20",
+          "DAI_ERC20",
+          "SHIBA_ERC20",
+          "USDT_BEP20",
+          "USDC_BEP20",
+          "BUSD_BEP20",
+          "DAI_BEP20",
+          "POL",
+          "SOL",
+          "XRP",
+          "DOT",
+          "TON",
+          "SUI",
+          "AVAX",
+          "ARB",
+          "DOGE",
+          "OP",
+          "LINK",
+          "XLM",
+          "ADA"
+        ]
+      },
+      "CryptoCurrencyExplorer": {
+        "type": "object",
+        "required": [
+          "testnet",
+          "mainnet",
+          "address",
+          "transaction"
+        ],
+        "properties": {
+          "address": {
+            "type": "string"
+          },
+          "mainnet": {
+            "type": "string"
+          },
+          "testnet": {
+            "type": "string"
+          },
+          "transaction": {
+            "type": "string"
+          }
+        }
+      },
+      "CryptoCurrencySchema": {
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "fullName",
+          "logo",
+          "isDisabled",
+          "explorer",
+          "isFixedFee",
+          "minimumPayment",
+          "transactionFee",
+          "networkPrefix"
+        ],
+        "properties": {
+          "explorer": {
+            "$ref": "#/components/schemas/CryptoCurrencyExplorer"
+          },
+          "feeCurrency": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "$ref": "#/components/schemas/ExchangeCurrency"
+              }
+            ]
+          },
+          "fullName": {
+            "type": "string"
+          },
+          "id": {
+            "$ref": "#/components/schemas/CryptoCurrency"
+          },
+          "isDisabled": {
+            "type": "boolean"
+          },
+          "isFixedFee": {
+            "type": "boolean"
+          },
+          "logo": {
+            "type": "string"
+          },
+          "minimumPayment": {
+            "type": "number",
+            "format": "float"
+          },
+          "name": {
+            "type": "string"
+          },
+          "networkPrefix": {
+            "type": "string"
+          },
+          "transactionFee": {
+            "type": "number",
+            "format": "float"
+          }
+        }
+      },
+      "CurrenciesData": {
+        "type": "object",
+        "required": [
+          "crypto",
+          "fiat"
+        ],
+        "properties": {
+          "crypto": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CryptoCurrencySchema"
+            }
+          },
+          "fiat": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/FiatCurrencySchema"
+            }
+          }
+        }
+      },
+      "ExchangeCurrency": {
+        "oneOf": [
+          {
+            "$ref": "#/components/schemas/CryptoCurrency"
+          },
+          {
+            "$ref": "#/components/schemas/FiatCurrency"
+          }
+        ]
+      },
+      "FiatCurrency": {
+        "type": "string",
+        "enum": [
+          "CAD",
+          "CHF",
+          "EUR",
+          "GBP",
+          "HKD",
+          "ILS",
+          "INR",
+          "JPY",
+          "PHP",
+          "USD"
+        ]
+      },
+      "FiatCurrencySchema": {
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "fullName",
+          "logo",
+          "isDisabled"
+        ],
+        "properties": {
+          "fullName": {
+            "type": "string"
+          },
+          "id": {
+            "$ref": "#/components/schemas/FiatCurrency"
+          },
+          "isDisabled": {
+            "type": "boolean"
+          },
+          "logo": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          }
+        }
+      },
+      "GetConfigResponse": {
+        "type": "object",
+        "required": [
+          "currencies"
+        ],
+        "properties": {
+          "currencies": {
+            "$ref": "#/components/schemas/CurrenciesData"
+          }
+        }
+      },
+      "GetExchangeRateResponse": {
+        "type": "object",
+        "required": [
+          "rate",
+          "amount"
+        ],
+        "properties": {
+          "amount": {
+            "type": "string"
+          },
+          "rate": {
+            "type": "string"
+          }
+        }
+      },
+      "GetInvoiceConfigResponse": {
+        "type": "object",
+        "required": [
+          "id",
+          "store",
+          "status"
+        ],
+        "properties": {
+          "cancelUrl": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "id": {
+            "type": "string"
+          },
+          "status": {
+            "$ref": "#/components/schemas/InvoiceStatus"
+          },
+          "store": {
+            "$ref": "#/components/schemas/StoreRelationDtos"
+          },
+          "successUrl": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        }
+      },
+      "GetInvoiceResponse": {
+        "$ref": "#/components/schemas/InvoiceLiveDetails"
+      },
+      "GetPaymentResponse": {
+        "type": "object",
+        "required": [
+          "id",
+          "inputAmount",
+          "inputCurrency",
+          "payableAmount",
+          "store",
+          "acceptedCurrencies"
+        ],
+        "properties": {
+          "acceptedCurrencies": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/InvoicePaymentCurrency"
+            }
+          },
+          "id": {
+            "type": "string"
+          },
+          "inputAmount": {
+            "type": "string"
+          },
+          "inputCurrency": {
+            "$ref": "#/components/schemas/InvoiceInputCurrency"
+          },
+          "payableAmount": {
+            "type": "string"
+          },
+          "store": {
+            "$ref": "#/components/schemas/StoreRelationDtos"
+          }
+        }
+      },
+      "GetReceiptResponse": {
+        "type": "object",
+        "required": [
+          "id",
+          "address",
+          "inputAmount",
+          "paidAmount",
+          "payableAmount",
+          "inputCurrency",
+          "paymentCurrency",
+          "createdAt",
+          "updatedAt",
+          "transactions",
+          "status"
+        ],
+        "properties": {
+          "address": {
+            "type": "string"
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "id": {
+            "type": "string"
+          },
+          "inputAmount": {
+            "type": "string"
+          },
+          "inputCurrency": {
+            "$ref": "#/components/schemas/InvoiceInputCurrency"
+          },
+          "paidAmount": {
+            "type": "string"
+          },
+          "payableAmount": {
+            "type": "string"
+          },
+          "paymentCurrency": {
+            "$ref": "#/components/schemas/InvoicePaymentCurrency"
+          },
+          "status": {
+            "$ref": "#/components/schemas/InvoiceStatus"
+          },
+          "transactions": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/TransactionBlock"
+            }
+          },
+          "updatedAt": {
+            "type": "string",
+            "format": "date-time"
+          }
+        }
+      },
+      "InvoiceInputCurrency": {
+        "type": "string",
+        "enum": [
+          "ADA",
+          "ARB",
+          "AVAX",
+          "BNB",
+          "BTC",
+          "BUSD_BEP20",
+          "CAD",
+          "CHF",
+          "DAI_BEP20",
+          "DAI_ERC20",
+          "DOGE",
+          "DOT",
+          "ETH",
+          "EUR",
+          "EURC_ERC20",
+          "GBP",
+          "HKD",
+          "ILS",
+          "INR",
+          "JPY",
+          "LINK",
+          "LTC",
+          "OP",
+          "PHP",
+          "POL",
+          "SHIBA_ERC20",
+          "SOL",
+          "SUI",
+          "TON",
+          "TRX",
+          "USD",
+          "USDC_BEP20",
+          "USDC_ERC20",
+          "USDT_BEP20",
+          "USDT_ERC20",
+          "USDT_TRC20",
+          "XLM",
+          "XRP"
+        ]
+      },
+      "InvoiceLiveDetails": {
+        "type": "object",
+        "required": [
+          "id",
+          "address",
+          "paidAmount",
+          "dueAmount",
+          "unconfirmedDueAmount",
+          "unconfirmedPaidAmount",
+          "unconfirmedIsFullPaid",
+          "inputAmount",
+          "payableAmount",
+          "inputCurrency",
+          "paymentCurrency",
+          "isFullPaid",
+          "isPaidPartial",
+          "transactionsCount",
+          "isExpired",
+          "validTill",
+          "createdAt",
+          "transactions",
+          "isProcessed",
+          "requiredConfirmations",
+          "status",
+          "exchangeRate"
+        ],
+        "properties": {
+          "address": {
+            "type": "string"
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "dueAmount": {
+            "type": "string"
+          },
+          "exchangeRate": {
+            "type": "string"
+          },
+          "id": {
+            "type": "string"
+          },
+          "inputAmount": {
+            "type": "string"
+          },
+          "inputCurrency": {
+            "$ref": "#/components/schemas/InvoiceInputCurrency"
+          },
+          "isExpired": {
+            "type": "boolean"
+          },
+          "isFullPaid": {
+            "type": "boolean"
+          },
+          "isPaidPartial": {
+            "type": "boolean"
+          },
+          "isProcessed": {
+            "type": "boolean"
+          },
+          "merchantOrderId": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "paidAmount": {
+            "type": "string"
+          },
+          "payableAmount": {
+            "type": "string"
+          },
+          "paymentCurrency": {
+            "$ref": "#/components/schemas/InvoicePaymentCurrency"
+          },
+          "requiredConfirmations": {
+            "type": "integer",
+            "format": "int32",
+            "minimum": 0
+          },
+          "status": {
+            "$ref": "#/components/schemas/InvoiceStatus"
+          },
+          "transactions": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/TransactionBlock"
+            }
+          },
+          "transactionsCount": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "unconfirmedDueAmount": {
+            "type": "string"
+          },
+          "unconfirmedIsFullPaid": {
+            "type": "boolean"
+          },
+          "unconfirmedPaidAmount": {
+            "type": "string"
+          },
+          "validTill": {
+            "type": "string",
+            "format": "date-time"
+          }
+        }
+      },
+      "InvoicePaymentCurrency": {
+        "type": "string",
+        "enum": [
+          "ADA",
+          "ARB",
+          "AVAX",
+          "BNB",
+          "BTC",
+          "BUSD_BEP20",
+          "DAI_BEP20",
+          "DAI_ERC20",
+          "DOGE",
+          "DOT",
+          "ETH",
+          "EURC_ERC20",
+          "LINK",
+          "LTC",
+          "OP",
+          "POL",
+          "SHIBA_ERC20",
+          "SOL",
+          "SUI",
+          "TON",
+          "TRX",
+          "USDC_BEP20",
+          "USDC_ERC20",
+          "USDT_BEP20",
+          "USDT_ERC20",
+          "USDT_TRC20",
+          "XLM",
+          "XRP"
+        ]
+      },
+      "InvoiceStatus": {
+        "type": "string",
+        "enum": [
+          "Expired",
+          "Pending",
+          "Processing",
+          "Settled"
+        ]
+      },
+      "QueryParams": {
+        "type": "object",
+        "required": [
+          "from",
+          "to",
+          "amount"
+        ],
+        "properties": {
+          "amount": {
+            "type": "string"
+          },
+          "from": {
+            "$ref": "#/components/schemas/InvoiceInputCurrency"
+          },
+          "to": {
+            "$ref": "#/components/schemas/InvoicePaymentCurrency"
+          }
+        }
+      },
+      "ResponseMessage": {
+        "type": "object",
+        "required": [
+          "message"
+        ],
+        "properties": {
+          "message": {
+            "type": "string"
+          }
+        }
+      },
+      "StoreRelationDtos": {
+        "type": "object",
+        "required": [
+          "id",
+          "name"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "logo": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "name": {
+            "type": "string"
+          }
+        }
+      },
+      "TransactionBlock": {
+        "type": "object",
+        "required": [
+          "blockNumber",
+          "confirmations",
+          "amount",
+          "isConfirmed",
+          "fromAddress",
+          "toAddress",
+          "txId"
+        ],
+        "properties": {
+          "amount": {
+            "type": "string"
+          },
+          "blockNumber": {
+            "type": "integer",
+            "format": "int64",
+            "minimum": 0
+          },
+          "confirmations": {
+            "type": "integer",
+            "format": "int64",
+            "minimum": 0
+          },
+          "fromAddress": {
+            "type": "string"
+          },
+          "isConfirmed": {
+            "type": "boolean"
+          },
+          "timestamp": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "format": "int64",
+            "minimum": 0
+          },
+          "toAddress": {
+            "type": "string"
+          },
+          "txId": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "securitySchemes": {
+      "ApiKeyAuth": {
+        "type": "apiKey",
+        "in": "header",
+        "name": "x-api-key"
+      }
+    }
+  },
+  "servers": [
+    {
+      "url": "https://api.jamsrpay.com"
+    }
+  ]
+}

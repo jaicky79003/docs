@@ -1,73 +1,25 @@
 {
   "$schema": "https://mintlify.com/docs.json",
   "theme": "mint",
-  "version": 2,
-  "name": "Mintlify Starter Kit",
-  "colors": {
-    "primary": "#16A34A",
-    "light": "#07C983",
-    "dark": "#15803D"
-  },
+  "api": {"playground":{"display":"simple"}},
+  "name": "JamsrPay V2",
+  "colors": {"primary":"#2D5BE6","light":"#86A6FF","dark":"#2045B8"},
   "favicon": "/favicon.svg",
-  "navigation": {
-    "pages": [
-      {
-        "group": "Getting Started",
-        "pages": [
-          "index",
-          "quickstart"
-        ]
-      }
-    ],
-    "global": {
-      "anchors": [
-        {
-          "anchor": "Documentation",
-          "href": "https://mintlify.com/docs",
-          "icon": "book-open-cover"
-        },
-        {
-          "anchor": "Blog",
-          "href": "https://mintlify.com/blog",
-          "icon": "newspaper"
-        }
-      ]
-    }
-  },
-  "logo": {
-    "light": "/logo/light.svg",
-    "dark": "/logo/dark.svg"
-  },
+  "logo": {"light":"/logo/light.svg","dark":"/logo/dark.svg"},
   "navbar": {
-    "links": [
-      {
-        "label": "Support",
-        "href": "mailto:support@mintlify.com"
-      }
-    ],
-    "primary": {
-      "type": "button",
-      "label": "Dashboard",
-      "href": "https://app.mintlify.com"
-    }
+    "links":[{"label":"Production","href":"https://jamsrpay.com/"}],
+    "primary":{"type":"button","label":"Open sandbox","href":"https://sandbox.jamsrpay.com/"}
   },
-  "contextual": {
-    "options": [
-      "copy",
-      "view",
-      "chatgpt",
-      "claude",
-      "perplexity",
-      "mcp",
-      "cursor",
-      "vscode"
-    ]
-  },
-  "footer": {
-    "socials": {
-      "x": "https://x.com/mintlify",
-      "github": "https://github.com/mintlify",
-      "linkedin": "https://linkedin.com/company/mintlify"
-    }
-  }
+  "navigation":{"tabs":[
+    {"tab":"Guides","groups":[
+      {"group":"Get started","pages":["index","onboarding","quickstart"]},
+      {"group":"Manage payments","pages":["lifecycle","webhooks","settlements"]}
+    ]},
+    {"tab":"API reference","groups":[
+      {"group":"Essentials","pages":["api/overview","api/health","api/get-config","api/get-exchange-rate"]},
+      {"group":"Payments","pages":["api/create-payment","api/get-payment"]},
+      {"group":"Invoices","pages":["api/create-invoice","api/get-invoice","api/get-invoice-config"]},
+      {"group":"Receipts","pages":["api/get-receipt"]}
+    ]}
+  ]}
 }
