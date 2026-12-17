@@ -1,31 +1,78 @@
 ---
 title: "Choose a checkout flow"
-description: "Decide who displays the payment screen and when the asset and network are selected."
+sidebarTitle: "Checkout options"
+description: "Choose who displays checkout and when your customer selects a cryptocurrency and network."
 ---
 
-| Customer experience | Integration |
-| --- | --- |
-| Receive a link by email or chat | [Create a payment link](/payment-links) in the dashboard. |
-| Choose an asset on a JamsrPay page | [Create a payment intent](/api/create-payment-intent) and open its checkout URL. |
-| Choose an asset inside your app | List [store assets](/api/list-store-assets-by-path) and [create an invoice for the intent](/api/create-invoice-for-payment). |
-| Pay in a specific asset and network | [Create an invoice directly](/api/create-invoice) with a supported pair and the order price. |
+| If you want to… | Start with | Save with the order |
+| --- | --- | --- |
+| Send customers to JamsrPay | [Hosted checkout](#hosted-checkout) | Payment intent ID, then invoice ID |
+| Let customers choose a payment method in your app | [Custom checkout](#custom-checkout) | Payment intent ID and invoice ID |
+| Request a specific cryptocurrency on a known network | [Direct invoice](#direct-invoice) | Invoice ID |
 
-## Display a custom invoice
+For a checkout link you can share without building an integration, [create a payment link](/payment-links).
 
-This example continues from the [SDK quickstart](/quickstart). Run it on the server after the customer makes a selection in your app. Pass the saved intent and the customer’s chosen pair. Use the intent ID linked to your order.
+## Hosted checkout
+
+1. Create a [payment intent](/api/create-payment-intent) on your server using the order price and currency.
+2. Save `intent.id` and send the customer to `intent.checkoutUrl`.
+3. JamsrPay collects the customer’s selection and creates the invoice. Use the invoice ID from a [verified webhook](/webhooks) to retrieve the invoice and match `invoice.paymentIntent?.id` to your saved intent.
+
+The [SDK quickstart](/quickstart) walks through this flow. To bring customers back to your site, [set a return URL](/redirects).
+
+## Custom checkout
+
+Create a payment intent as in the quickstart. Keep the customer in your app and display the [asset and network pairs](/currencies) for `intent.storeId`.
+
+When the customer selects a pair, load the saved intent for their order on your server. Pass it to this function with your SDK client and the selected IDs. Use a stable `attemptId` for retries of the same selection and a new one when the selection changes.
 
 ```js
-async function selectPaymentMethod(client, intent, assetId, networkId) {
+async function selectPaymentMethod(client, intent, assetId, networkId, attemptId) {
   const pairs = await client.storeAssets.list(intent.storeId);
   const enabled = pairs.some(
     pair => pair.assetId === assetId && pair.networkId === networkId
   );
   if (!enabled) throw new Error("Choose an enabled asset and network");
 
-  return client.invoices.createForPayment(intent.id, { assetId, networkId });
+  return client.invoices.createForPayment(
+    intent.id,
+    { assetId, networkId },
+    { idempotencyKey: "selection-" + attemptId }
+  );
 }
 ```
 
-Save the returned invoice ID. Display the asset, network, invoice address, payable amount, and expiry. If required details are missing, refresh the invoice before showing payment instructions.
+[Create invoice for a payment intent](/api/create-invoice-for-payment) can return an existing invoice. Save the returned `invoice.id` with the order.
 
-Use [invoice events](/api/stream-invoice-events) for progress and [verified webhooks](/webhooks) for backend updates.
+## Direct invoice
+
+If you already know the price, asset, and network, [create an invoice](/api/create-invoice) in one request. This example uses the authenticated sandbox `client` from the quickstart and assumes your store accepts USDT on TRON Nile.
+
+```js
+const invoice = await client.invoices.create(
+  {
+    externalId: "demo-1043",
+    pricingAmount: "12.00",
+    pricingCurrency: "USD",
+    assetId: "USDT",
+    networkId: "TRON_NILE"
+  },
+  { idempotencyKey: "invoice-demo-1043" }
+);
+```
+
+Save `invoice.id` before displaying payment instructions. Use a new order reference and idempotency key for each new test order.
+
+## Display a custom invoice
+
+| Show the customer | JavaScript SDK field |
+| --- | --- |
+| Cryptocurrency and network | `invoice.assetId` and `invoice.networkId` |
+| Deposit address | `invoice.address?.address` |
+| Original crypto total | `invoice.amounts?.payable?.display` |
+| Remaining balance | `invoice.amounts?.due?.display` |
+| Payment deadline | `invoice.expiresAt` |
+
+After a partial payment, show the **remaining balance** as the amount to send. If required details are missing, [retrieve the invoice](/api/get-invoice) again before displaying instructions. Hide payment instructions once the invoice is paid or expired.
+
+Use the [invoice event stream](/payment-verification#show-progress) to update the screen and [verify the payment](/payment-verification) on your server.

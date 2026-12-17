@@ -1,27 +1,61 @@
 ---
 title: "Handle checkout redirects"
-description: "Return customers to your store and display a payment result verified by your server."
+sidebarTitle: "Checkout redirects"
+description: "Bring customers back to your site and show the payment result from your server."
 ---
 
 ## Set a return destination
 
-Set `redirectUrl` when creating a payment intent with the JavaScript SDK. Use an HTTPS page on your own site. In the following example, replace the sample domain and order reference with your own values. Initialize `client` as shown in the [quickstart](/quickstart).
+Use the authenticated sandbox `client` from the [SDK quickstart](/quickstart). Replace the example domain with your HTTPS site and use a new order reference for each purchase.
 
 ```js
-const intent = await client.paymentIntents.create({
-  externalId: "demo-1025",
-  pricingAmount: "25.00",
-  pricingCurrency: "EUR",
-  redirectUrl: "https://example.com/orders/demo-1025/return"
-});
+const orderId = "demo-1044";
+const intent = await client.paymentIntents.create(
+  {
+    externalId: orderId,
+    pricingAmount: "12.00",
+    pricingCurrency: "USD",
+    redirectUrl: "https://example.com/orders/" + orderId + "/return"
+  },
+  { idempotencyKey: "checkout-" + orderId }
+);
 ```
 
-Save `intent.id` with the order before directing the customer to `intent.checkoutUrl`. The checkout URL opens JamsrPay. The redirect URL brings the customer back to your site.
+| URL | Who sets it | Purpose |
+| --- | --- | --- |
+| `checkoutUrl` | JamsrPay | Opens the hosted checkout for this payment intent. |
+| `redirectUrl` | Your server | Brings the customer back to your site after payment. |
+| [Webhook URL](/webhook-setup) | Your store administrator | Receives signed invoice updates independently of the browser. |
+
+Save `intent.id` with the order before sending the customer to `intent.checkoutUrl`. Build the return URL from a trusted site address and an order reference you control.
 
 ## Handle the return
 
-1. Identify the order from your own records and verify the customer has permission to view it.
-2. Retrieve the [payment intent](/api/get-payment-intent) using its saved ID. Verify the associated [invoice](/api/get-invoice) before fulfillment.
-3. Show the current result. If confirmation is still pending, show a progress message and refresh the status.
+1. Check that the signed-in customer or checkout session has permission to view the order.
+2. Read the payment intent ID from your database. Use `client.paymentIntents.get(intentId)` to [retrieve its status](/api/get-payment-intent).
+3. Use the invoice ID from a [verified webhook](/webhooks) to [match the invoice to the order](/payment-verification#match-an-invoice-to-an-order). If the invoice ID has not arrived yet, show a pending message and refresh the order from your server.
 
-Keep [webhook processing](/webhooks) independent of the browser. Test closing the checkout tab, reloading the return page, and visiting it before payment. None of these actions should fulfill an order on their own.
+<Warning>
+  Anyone can open or reload a return URL. Never mark an order paid based on a browser visit or a query parameter.
+</Warning>
+
+## Choose a return message
+
+Use the result of your server’s order checks to decide what to display. Even if the intent shows `SUCCEEDED`, keep the page pending until your server verifies the invoice.
+
+```js
+function returnMessage(intent, orderVerified) {
+  if (orderVerified) return "Payment confirmed";
+  if (intent.status === "EXPIRED") return "Checkout expired";
+  return "Checking your payment";
+}
+```
+
+## Test the return page
+
+| Scenario | Expected behavior |
+| --- | --- |
+| The browser returns before verification finishes | Show “Checking your payment” and wait for the server result. |
+| The customer reloads a completed order | Show the saved confirmation without fulfilling the order again. |
+| The customer closes checkout after paying | The webhook handler can complete the order independently. |
+| The checkout expires | Show the expired status and check for partial payments before offering another checkout. |

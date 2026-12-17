@@ -3,20 +3,30 @@ title: "Currency and network IDs"
 description: "Set the pricing currency in the SDK and retrieve the asset and network IDs enabled for a store."
 ---
 
-To change what customers see in checkout, [configure accepted currencies in your store](/accepted-currencies).
+An order priced at **12 USD** can be paid in **USDT on TRON Nile**. Each identifier answers a different question.
+
+| JavaScript field | Example | Purpose |
+| --- | --- | --- |
+| `pricingCurrency` | `USD` | Currency of the order price |
+| `assetId` | `USDT` | Cryptocurrency the customer sends |
+| `networkId` | `TRON_NILE` | Network used for the transfer |
+
+In hosted checkout, JamsrPay handles the customer’s selection. For a custom checkout, use the pairs [enabled for your store](/accepted-currencies).
 
 ## Pricing currencies
 
-In the JavaScript SDK, set the invoice amount with `pricingAmount` and choose the currency with `pricingCurrency`. For example, use `pricingAmount: "75.50"` and `pricingCurrency: "EUR"` to issue an invoice for €75.50. You can also price the invoice in USD or USDT. The cryptocurrency your customer sends can differ from the invoice currency.
+Pass the price as a decimal string, such as `pricingAmount: "12.00"`. The [JavaScript SDK](https://github.com/JamsrPay/sdks/blob/main/packages/typescript/src/types.ts) accepts these pricing IDs.
 
 | Type | Currency IDs |
 | --- | --- |
 | Fiat | CAD, CHF, EUR, GBP, HKD, ILS, INR, JPY, PHP, USD |
 | Crypto | BNB, BTC, DAI, ETH, EURC, LTC, POL, SOL, TRX, USDC, USDT |
 
-## Payment assets
+## List payment options for your store
 
 The [sandbox asset catalog](https://api-sandbox.jamsrpay.com/v1/assets) lists platform assets. A store can accept a subset. Query the [store’s asset and network pairs](/api/list-store-assets-by-path) before displaying options.
+
+Set `JAMSRPAY_STORE_ID` to the **Store ID** in **Store Settings**. Save this example as `pairs.mjs` and run `node pairs.mjs` after [installing the SDK](/quickstart). This lookup requires no API key.
 
 ```js
 import { JamsrPay } from "@jamsrpay/sdk";
@@ -42,8 +52,4 @@ The SDK defines these test network IDs. Offer a pair only when the store returns
 | Solana Devnet | `SOL_DEVNET` |
 | TRON Nile | `TRON_NILE` |
 
-For example, if your store returns USDT on TRON Nile, pass `assetId: "USDT"` and `networkId: "TRON_NILE"` when [creating the invoice](/api/create-invoice). Display the asset, network, address, and payable amount together.
-
-## Next step
-
-[Choose a checkout flow →](/checkout-options)
+For example, if your store returns USDT on TRON Nile, pass `assetId: "USDT"` and `networkId: "TRON_NILE"` when [creating the invoice](/api/create-invoice). Keep each pair together. Combining an asset from one row with a network from another can produce an unsupported option.

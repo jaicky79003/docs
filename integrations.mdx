@@ -1,21 +1,26 @@
 ---
-title: "SDKs, plugins, and example apps"
+title: "Integrate JamsrPay"
 sidebarTitle: "SDKs and plugins"
-description: "Choose a hosted checkout, build an invoice screen, or connect a commerce platform."
+description: "Choose a checkout experience, find your SDK or plugin, and test the integration in the sandbox."
 ---
+
+<Columns cols={2}>
+  <Card title="Build with an SDK" icon="code" href="/quickstart" cta="Run the quickstart">
+    List assets without a key, then create your first hosted checkout with Node.js.
+  </Card>
+  <Card title="Connect a platform" icon="plug" href="#platform-plugins" cta="Find your plugin">
+    Add JamsrPay to an existing store, billing system, or community platform.
+  </Card>
+</Columns>
 
 ## Choose your integration
 
-| Goal | Start here |
+| What you want to build | Where to start |
 | --- | --- |
-| Collect a payment without code | [Create a payment link](/payment-links) |
-| Compare hosted and custom checkout | [Choose a checkout flow](/checkout-options) |
-| Add payments to an existing store | [Platform plugins](#platform-plugins) |
-| Let JamsrPay host checkout | Create a payment intent with an [SDK](#official-sdks) and redirect the customer to the returned checkout URL. |
-| Build a custom payment screen | Use an SDK to create a direct invoice with a selected asset and network, or create an invoice from a payment intent. |
-| Try the SDK without a key | Run the [sandbox quickstart](/quickstart). |
-
-The [official SDK specification](https://github.com/JamsrPay/sdks/blob/main/specs/public.openapi.json) uses `/v1`. Use the sandbox environment explicitly for public calls and test keys for authenticated requests.
+| A checkout page hosted by JamsrPay | [Create a payment intent](/api/create-payment-intent) and open the returned checkout URL. |
+| A payment screen inside your app | [Choose a checkout flow](/checkout-options) based on when you know the asset and network. |
+| A server integration using HTTP | Use the [API reference](/api/overview) for authentication, request bodies, and responses. |
+| A shareable link without code | [Create a payment link](/payment-links) in the dashboard. |
 
 ## Official SDKs
 
@@ -32,13 +37,6 @@ Open the guide for your runtime to find installation instructions and sample cod
 | C# / .NET | `JamsrPay` | [.NET client](https://github.com/JamsrPay/sdks/tree/main/packages/dotnet) |
 | Java / Kotlin | `io.github.jamsrpay:jamsrpay-java` | [JVM client](https://github.com/JamsrPay/sdks/tree/main/packages/java) |
 
-### Test your integration
-
-1. Get a test key from your [sandbox account](https://sandbox.jamsrpay.com/). Keep it on the server. The [SDK configuration guide](https://github.com/JamsrPay/sdks#environments) describes how the key prefix selects the environment.
-2. Use store asset discovery to show valid [currency and network combinations](/currencies). Create a payment intent for hosted checkout or an invoice for a specific asset and network.
-3. Display live progress with the SDK’s server-sent events stream. Use [verified webhook events](/webhooks#sdk-webhook-events) and a server-side invoice lookup to decide when to fulfill.
-4. Test duplicate delivery and an expired invoice. Check that each order can be fulfilled only once.
-
 ## Platform plugins
 
 Choose your platform to check version requirements, installation steps, and webhook settings. The [plugin repository](https://github.com/JamsrPay/sdks/tree/main/plugins) includes build instructions for packaged releases.
@@ -54,6 +52,13 @@ Choose your platform to check version requirements, installation steps, and webh
 
 The Shopify integration requires Shopify Payments Partner approval and certificates. Read its prerequisites before planning deployment.
 
-## Example apps
+## Test your integration
 
-The [Next.js](https://github.com/JamsrPay/jamsrpay-nextjs-example) and [Node.js](https://github.com/JamsrPay/jamsrpay-nodejs-example) example apps use an older API. Their requests and webhook handlers are incompatible with this SDK guide. For a sandbox implementation, start with the [JavaScript quickstart](/quickstart) and [signed webhook example](/webhooks).
+1. [Enable a cryptocurrency and test network](/accepted-currencies) for your sandbox store.
+2. [Create an API key](/api-keys) for the same store. Keep it on your server or in the plugin’s private settings.
+3. [Register a webhook](/webhook-setup) using the URL from your integration. Configure its signing secret separately.
+4. [Make a test payment](/test-payment) and confirm your order updates once, even if the customer closes checkout.
+
+<Note>
+  The older Next.js and Node.js example apps use a different API. Use the [official SDK examples](https://github.com/JamsrPay/sdks/tree/main/packages) for current request formats and [webhook verification](/webhooks).
+</Note>

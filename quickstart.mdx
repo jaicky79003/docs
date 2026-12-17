@@ -1,22 +1,24 @@
 ---
-title: "Build a sandbox checkout"
+title: "Create your first sandbox checkout"
 sidebarTitle: "SDK quickstart"
-description: "Explore assets without a key, then create a hosted checkout with the official JavaScript SDK."
+description: "Use the JavaScript SDK to open a hosted checkout, make a test payment, and check the result."
 ---
+
+Use **Node.js 20 or later** on your server. You can run the first two steps without credentials. For another language, see [official SDKs](/integrations#official-sdks).
 
 ## 1. Install the SDK
 
-Use Node.js 20 or newer on your server. Run this command in your project directory.
+Run this command in your project directory.
 
 ```bash
 npm install @jamsrpay/sdk
 ```
 
-## 2. Check the sandbox connection
+## 2. Check your connection
 
-Save this as `assets.mjs` and run `node assets.mjs`. No credentials are required.
+Save this file as `assets.mjs` and run `node assets.mjs`.
 
-```js
+```js assets.mjs
 import { JamsrPay } from "@jamsrpay/sdk";
 
 const client = new JamsrPay({ environment: "sandbox" });
@@ -24,50 +26,67 @@ const assets = await client.assets.list();
 console.table(assets.map(({ id, name, status }) => ({ id, name, status })));
 ```
 
-You should see a table with asset IDs such as BTC and USDT. For a custom checkout, fetch the [asset and network pairs enabled for your store](/currencies) before presenting choices.
+You should see the sandbox catalog with columns for `id`, `name`, and `status`. Your store’s [enabled payment options](/currencies) can be a subset of this catalog.
 
-## 3. Create a hosted checkout
+## 3. Create a payment intent
 
-[Create a sandbox API key](/api-keys) for your test store. Load your test key as `JAMSRPAY_API_KEY` on the server. Save the following as `checkout.mjs` and run `node checkout.mjs`.
+[Enable a payment option](/accepted-currencies) and [create a sandbox API key](/api-keys) for the same store. Set `JAMSRPAY_API_KEY` in your server environment. Keep this secret out of browser code and source control.
 
-```js
+Save the following as `checkout.mjs`. Run `node checkout.mjs demo-1042` to create a **12 USD** test order.
+
+```js checkout.mjs
 import { JamsrPay } from "@jamsrpay/sdk";
 
 const apiKey = process.env.JAMSRPAY_API_KEY;
+const orderId = process.argv[2];
 if (!apiKey?.startsWith("apisec_test_")) {
-  throw new Error("Set a JamsrPay sandbox API key");
+  throw new Error("Set JAMSRPAY_API_KEY to a sandbox key");
 }
+if (!orderId) throw new Error("Pass an order ID");
+
 const client = new JamsrPay({ environment: "sandbox", apiKey });
-const orderId = "demo-1042";
+const intent = await client.paymentIntents.create(
+  {
+    pricingAmount: "12.00",
+    pricingCurrency: "USD",
+    externalId: orderId,
+    paymentTitle: "Order " + orderId
+  },
+  { idempotencyKey: "checkout-" + orderId }
+);
 
-const intent = await client.paymentIntents.create({
-  pricingAmount: "50.00",
-  pricingCurrency: "USD",
-  externalId: orderId,
-  paymentTitle: "Sandbox order 1042"
-}, { idempotencyKey: "checkout-" + orderId });
-
-console.log(intent.id, intent.checkoutUrl);
+console.log("Payment intent ID", intent.id);
+console.log("Checkout URL", intent.checkoutUrl);
 ```
 
-Use a unique order ID for each new purchase. Reuse the same idempotency key only when retrying the same request. Send the price as a decimal string. You can also set prices in [USDT, BTC, or another supported currency](/currencies).
+Save `intent.id` with your order before opening `intent.checkoutUrl`. Keep these test outputs private. The order ID is your reference. The payment intent ID identifies the JamsrPay checkout.
 
-## 4. Test the customer experience
+<Tip>
+  To retry an interrupted request, run the same command with the same inputs. Use a new order ID for a new test. In your app, give each distinct checkout attempt its own idempotency key and reuse it only for retries of that attempt.
+</Tip>
 
-Save the intent ID with your order and open the returned checkout URL. Choose an enabled asset and test network. Check the invoice amount, address, and expiry. Use only test funds for that network.
+## 4. Pay the test invoice
 
-For hosted checkout, let JamsrPay handle the selection. For a custom screen, call [create invoice for a payment intent](/api/create-invoice-for-payment) after the customer selects an asset and network. If you already know both when the order starts, you can [create an invoice directly](/api/create-invoice) instead.
+Open the checkout URL and choose a cryptocurrency and test network. JamsrPay generates an invoice for that selection. Send the amount displayed on the invoice using **only test funds** on the selected network.
 
-## 5. Verify the result
+For a walkthrough, see [Make a test payment](/test-payment).
 
-To check the saved intent without creating another checkout, save the following as `status.mjs` and run `node status.mjs YOUR_INTENT_ID`.
+## 5. Check the result
 
-```js
+Save this file as `status.mjs`. Run `node status.mjs YOUR_INTENT_ID` with the payment intent ID printed in step 3.
+
+```js status.mjs
 import { JamsrPay } from "@jamsrpay/sdk";
 
+const intentId = process.argv[2];
+if (!intentId) throw new Error("Pass the payment intent ID");
 const client = new JamsrPay({ environment: "sandbox" });
-const current = await client.paymentIntents.get(process.argv[2]);
-console.log(current.status);
+const intent = await client.paymentIntents.get(intentId);
+console.log(intent.status);
 ```
 
-Use a [verified webhook](/webhooks) to obtain the invoice ID. Retrieve the invoice on your server and apply the [order verification checks](/payment-verification#complete-an-order-once) before marking the test order complete.
+Expect `AWAITING_PAYMENT` while checkout is open and `SUCCEEDED` after a successful payment. An expired checkout shows `EXPIRED`.
+
+## Automate order updates
+
+For automated fulfillment, [configure webhooks](/webhooks) before starting a new test. Use the invoice ID from a verified event to [match the payment to your order](/payment-verification#match-an-invoice-to-an-order).
