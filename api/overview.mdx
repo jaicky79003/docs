@@ -1,31 +1,69 @@
 ---
-title: "Sandbox API reference"
-description: "Use the ten operations in the official JamsrPay SDK specification to build and test checkout."
+title: "JamsrPay API reference"
+sidebarTitle: "Overview"
+description: "Use the sandbox REST API to create checkouts, collect cryptocurrency payments, and follow invoice updates."
 ---
 
-Send requests to `https://api-sandbox.jamsrpay.com`. Use the checkout URL returned by the sandbox. URLs in the reference schemas are illustrative. The reference follows the [OpenAPI document shipped with the SDKs](https://github.com/JamsrPay/sdks/blob/main/specs/public.openapi.json).
+**Sandbox base URL** · `https://api-sandbox.jamsrpay.com`
 
-## Try a public request
+## Send your first request
+
+Open [Get an asset](/api/get-asset), enter `USDT` for `id`, and send the request. You can also run this command without an API key.
 
 ```bash
 curl -fsS https://api-sandbox.jamsrpay.com/v1/assets/USDT
 ```
 
-The response describes the asset. For store-specific payment options, [list the store’s asset and network pairs](/api/list-store-assets-by-path).
+Expect `200 OK` with `id` set to `USDT`, `name` set to `Tether USD`, and `type` set to `TOKEN`. The [asset catalog](/api/list-assets) lists platform assets. Use [store assets](/api/list-store-assets-by-path) to find the networks enabled for your store.
 
-## Choose an operation
+## Authentication
 
-| Goal | Request | Authentication |
-| --- | --- | --- |
-| Open hosted checkout | [Create payment intent](/api/create-payment-intent) | Sandbox API key |
-| Specify an asset and network up front | [Create invoice](/api/create-invoice) | Sandbox API key |
-| Select an asset for an existing intent | [Create invoice for a payment intent](/api/create-invoice-for-payment) | Intent ID, no API key |
-| Monitor a transfer | [Get invoice](/api/get-invoice) or [stream events](/api/stream-invoice-events) | Invoice ID, no API key |
+[Create a sandbox API key](/api-keys) and send it in the `x-api-key` header for **Create payment intent** and **Create invoice**. Keep the key on your server. For webhook verification, use the separate [webhook signing secret](/webhooks).
 
-Send the server-side test key in `x-api-key` for authenticated requests. Keep IDs private because read operations are public by ID. Use a separate [webhook signing secret](/webhooks) to verify events.
+Other operations require no API key. Keep checkout and invoice IDs private because anyone with the ID can retrieve the corresponding record.
 
-## SDK and HTTP field names
+## Choose a payment flow
 
-JavaScript uses camel case, such as `pricingAmount` and `checkoutUrl`. JSON over HTTP uses `pricing_amount` and `checkout_url`. The SDK handles this conversion. Send amounts as decimal strings.
+<Columns cols={2}>
+  <Card title="Hosted checkout" icon="cart-shopping" href="/api/create-payment-intent">
+    Set the order price and send the customer to the returned checkout URL. JamsrPay handles the payment method selection.
+  </Card>
+  <Card title="Direct invoice" icon="file-invoice" href="/api/create-invoice">
+    Create an invoice in one request when you already know the cryptocurrency and network.
+  </Card>
+</Columns>
 
-For retries of the same creation request, use a stable `idempotencyKey` in the SDK request options. Use a new key for each distinct operation. See the [sandbox quickstart](/quickstart) for a complete example.
+For a custom checkout where the customer chooses a payment method in your app, create a payment intent first. Then [create an invoice for that intent](/api/create-invoice-for-payment).
+
+## Send a checkout request
+
+Set `JAMSRPAY_API_KEY` in your server environment. Use a new order reference and idempotency key for each new checkout. Reuse the same key and body when retrying the same request.
+
+```bash
+curl -sS https://api-sandbox.jamsrpay.com/v1/payment-intents \
+  -H "x-api-key: ${JAMSRPAY_API_KEY}" \
+  -H "Content-Type: application/json" \
+  -H "Idempotency-Key: checkout-demo-1042" \
+  -d '{"pricing_amount":"12.00","pricing_currency":"USD","external_id":"demo-1042"}'
+```
+
+Save the returned `id` with your order. Use `checkout_url` to open checkout and [get the payment intent](/api/get-payment-intent) to track the session. After a [verified webhook](/webhooks) supplies the invoice ID, [retrieve the invoice](/api/get-invoice) and [verify the payment](/payment-verification).
+
+## Read requests and responses
+
+- Use snake case in HTTP JSON (`pricing_amount`) and camel case in the [JavaScript SDK](/quickstart) (`pricingAmount`).
+- Send prices as decimal strings. Use `display` for customer-facing amounts and `atomic` with `decimals` for precise calculations.
+- Replace placeholders such as `{id}` and `<x-api-key>` in copied requests. Use IDs, addresses, and checkout URLs from your own sandbox responses. Use only test funds.
+
+## Handle errors
+
+| HTTP status | Recommended action |
+| --- | --- |
+| `400 Bad Request` | Check the required fields, currency IDs, and identifier format before resending. |
+| `401 Unauthorized` | Check the `x-api-key` header and confirm the key belongs to your sandbox store. |
+| `404 Not Found` | Confirm the resource exists in the sandbox and that you used the correct kind of ID. |
+| `500 Internal Server Error` | Retry with increasing delays. For a creation request, keep the same idempotency key. |
+
+The request playground sends requests directly from your browser. If the browser blocks a custom header such as `Idempotency-Key`, run the request from your server or use cURL.
+
+Each endpoint lists its documented responses. See the [official OpenAPI specification](https://github.com/JamsrPay/sdks/blob/main/specs/public.openapi.json) for the HTTP contract.

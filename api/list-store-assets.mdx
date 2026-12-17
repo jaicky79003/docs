@@ -1,4 +1,12 @@
 ---
-title: "List store assets"
+title: "List store assets by query"
+sidebarTitle: "List by query"
+description: "Find the payment options enabled for a store using the store_id query parameter."
 openapi: openapi.json GET /v1/store-assets
 ---
+
+Copy **Store ID** from **Store Settings** and pass it as `store_id`. Set `JAMSRPAY_STORE_ID` to this value when running the examples. No API key is required.
+
+The specification marks this query parameter as optional but documents `400` for a missing or invalid ID. Supply the ID for a store lookup, or use the [path form](/api/list-store-assets-by-path).
+
+Each item in `store_assets` contains an `asset_id` and `network_id` you can use together.

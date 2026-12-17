@@ -1,4 +1,12 @@
 ---
-title: "Create payment intent"
+title: "Create a payment intent"
+sidebarTitle: "Create payment intent"
+description: "Start a hosted checkout with an order price and currency."
 openapi: openapi.json POST /v1/payment-intents
 ---
+
+Use your [sandbox API key](/api-keys) on the server. Send `pricing_amount` as a decimal string and `pricing_currency` as a [pricing currency ID](/currencies). Set `external_id` to your own order reference.
+
+Save the returned `id` with your order before directing the customer to `checkout_url`. The optional `redirect_url` is your [return page](/redirects). A `201` response means checkout is ready.
+
+For a custom payment screen, [select a payment method](/api/create-invoice-for-payment) using this intent ID.

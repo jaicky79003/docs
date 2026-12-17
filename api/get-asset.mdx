@@ -1,4 +1,10 @@
 ---
-title: "Get asset"
+title: "Get an asset"
+sidebarTitle: "Get asset"
+description: "Look up a cryptocurrency by its asset ID, such as USDT."
 openapi: openapi.json GET /v1/assets/{id}
 ---
+
+Use an `id` from the [active asset catalog](/api/list-assets). No API key is required. For USDT, pass `USDT` in the path and choose the network separately when creating an invoice.
+
+A `400` response indicates an invalid asset ID. A `404` means the asset was not found.

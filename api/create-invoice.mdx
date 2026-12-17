@@ -1,6 +1,12 @@
 ---
-title: "Create invoice"
+title: "Create an invoice"
+sidebarTitle: "Create invoice"
+description: "Request payment in a specific cryptocurrency on a network your store accepts."
 openapi: openapi.json POST /v1/invoices
 ---
 
-The [official SDK](https://github.com/JamsrPay/sdks/blob/main/packages/typescript/src/resources/invoices.ts) requires a test API key for direct invoice creation. Send it in the `x-api-key` header. The upstream schema omits this header on this operation.
+Use your [sandbox API key](/api-keys) on the server. Choose a pair from [your store’s payment options](/api/list-store-assets-by-path). If the customer will choose later, [create a payment intent](/api/create-payment-intent) instead.
+
+For a **12 USD** order payable in USDT on TRON Nile, set `pricing_amount` to `"12.00"`, `pricing_currency` to `USD`, `asset_id` to `USDT`, and `network_id` to `TRON_NILE`.
+
+Save the returned invoice `id`. Open `checkout_url` or [display the invoice in your app](/checkout-options#display-a-custom-invoice).

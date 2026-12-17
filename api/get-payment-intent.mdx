@@ -1,4 +1,16 @@
 ---
-title: "Get payment intent"
+title: "Get a payment intent"
+sidebarTitle: "Get payment intent"
+description: "Check the status of a hosted checkout using its payment intent ID."
 openapi: openapi.json GET /v1/payment-intents/{id}
 ---
+
+Use the `id` returned by [Create payment intent](/api/create-payment-intent). This lookup requires no API key.
+
+| `status` | What to do |
+| --- | --- |
+| `AWAITING_PAYMENT` | Let the customer continue checkout. |
+| `SUCCEEDED` | Match the invoice to your order before fulfillment. |
+| `EXPIRED` | Review any transfers before starting a new checkout. |
+
+For hosted checkout, get `data.invoice_id` from a [verified webhook](/webhooks) and [retrieve the invoice](/api/get-invoice) separately.
