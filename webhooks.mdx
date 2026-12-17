@@ -36,7 +36,7 @@ export async function verifyDelivery(request) {
 }
 ```
 
-If verification throws, stop processing. On a verified `invoice.paid` event, use `event.data.invoiceId` to [retrieve the invoice](/api/get-invoice). Apply the [order checks](/lifecycle) before updating your database.
+If verification throws, stop processing. On a verified `invoice.paid` event, use `event.data.invoiceId` to [retrieve the invoice](/api/get-invoice). Apply the [order checks](/payment-verification#complete-an-order-once) before updating your database.
 
 ## Recover missed updates
 
