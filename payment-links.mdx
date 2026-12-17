@@ -1,22 +1,36 @@
 ---
 title: "Create a payment link"
-description: "Share a checkout with a customer without writing code."
+description: "Request a crypto payment from one customer or share a reusable checkout link with multiple customers. No coding required."
 ---
 
-A payment link lets a customer open checkout from a message or email. Start with a test order so you can review the experience before sharing the link.
+## Set up your payment link
 
-## Prepare a link
+1. Open your store in the [JamsrPay sandbox](https://sandbox.jamsrpay.com/).
+2. In the left sidebar, under **Payments**, select **Payment Links**.
+3. Click the **Create Payment Link** button.
+4. Enter a **Payment Title**, such as *Design consultation*. Add a **Description** if you want to show more details below the title at checkout.
+5. Under **Pricing**, select the **Currency** and enter the **Amount**. For example, select **US Dollar** and enter **10** to request 10 USD.
+6. Choose who can use the link.
+   - **Request a payment for a specific customer** creates a dedicated link for one customer.
+   - **Accept payments from multiple customers** creates a reusable link you can share with several customers.
+7. Under **Link Expiration**, turn on **Set expiration date** if you want the link to expire. Choose a preset or select **Custom** to set a date and time.
+8. If needed, add a **Redirect URL** under **Advanced Options** to send customers to a page after payment. Use **Reference ID** to associate the link with an order or customer.
+9. Review the **Customer Checkout Preview**, then click **Create Link**.
 
-1. Select the correct store in the [sandbox](https://sandbox.jamsrpay.com/). Check that you have [enabled a test payment option](/accepted-currencies).
-2. Open **Payment Links** in the store sidebar and start a new link.
-3. Enter the amount and select the pricing currency. For example, enter **25** and choose **EUR** for a €25 order. To price the order in USDT, choose **USDT** instead.
-4. If the form offers an order reference, use a unique value you can find later, such as **DEMO-1025**.
-5. Review the price and currency, create the link, and copy the checkout URL.
+## Share or test your link
 
-## Check the customer experience
+When **Payment Link Ready!** appears, click **Copy Link** or **Download QR**. You can also use **Quick Share** to send the link through WhatsApp, Telegram, X, or email.
 
-Open the link in a private browser window. Confirm the store, total, and available payment options. For a €25 order, the token amount can differ from 25. The invoice gives the exact amount and network the customer should use.
+Click **Open Checkout** to see what your customer will see. Share sandbox links only with testers.
 
-Share a sandbox link only with a tester. Ask them to follow [Test a payment](/test-payment) and verify the result in your dashboard before marking the order complete.
+<iframe
+  className="w-full aspect-video rounded-xl"
+  src="https://www.youtube-nocookie.com/embed/czvVXTcdRBY"
+  title="How to create a crypto payment link in JamsrPay"
+  loading="lazy"
+  allowFullScreen
+/>
 
-<Tip>For a new checkout URL on every order, use [hosted checkout](/quickstart) from your server.</Tip>
+## Next step
+
+[Test a payment →](/test-payment)
