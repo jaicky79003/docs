@@ -37,6 +37,19 @@ Open the guide for your runtime to find installation instructions and sample cod
 | C# / .NET | `JamsrPay` | [.NET client](https://github.com/JamsrPay/sdks/tree/main/packages/dotnet) |
 | Java / Kotlin | `io.github.jamsrpay:jamsrpay-java` | [JVM client](https://github.com/JamsrPay/sdks/tree/main/packages/java) |
 
+## Example applications
+
+Both examples use the JavaScript SDK to create a hosted checkout, verify signed webhooks, and match a paid invoice to a saved order. You can run the included tests without a sandbox API key.
+
+<Columns cols={2}>
+  <Card title="Next.js and TypeScript" icon="code" href="https://github.com/JamsrPay/jamsrpay-nextjs-example" cta="View on GitHub">
+    Create orders with a Next.js server action and save verified payments in PostgreSQL with Prisma.
+  </Card>
+  <Card title="Node.js and React" icon="server" href="https://github.com/JamsrPay/jamsrpay-nodejs-example" cta="View on GitHub">
+    Connect a React storefront to an Express server and record verified payments in MongoDB with Mongoose.
+  </Card>
+</Columns>
+
 ## Platform plugins
 
 Choose your platform to check version requirements, installation steps, and webhook settings. The [plugin repository](https://github.com/JamsrPay/sdks/tree/main/plugins) includes build instructions for packaged releases.
