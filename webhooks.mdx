@@ -44,6 +44,96 @@ The [webhook schema](https://github.com/JamsrPay/sdks/blob/main/specs/webhook-ev
 | `invoice.paid` | Retrieve the invoice and verify the order before fulfillment. |
 | `invoice.expired` | Stop requesting payment and check for any amount already received. |
 
+## Example webhook payloads
+
+These examples show the JSON body before SDK conversion. The payment detection example shows a partial payment. Expiration is an alternative outcome.
+
+<Accordion title="invoice.created">
+  ```json
+  {
+    "type": "invoice.created",
+    "data": {
+      "invoice_id": "0193a8f4-2b10-7c00-8000-000000000002",
+      "store_id": "0193a8f4-2b10-7c00-8000-000000000000",
+      "address": "EXAMPLE_TEST_ADDRESS",
+      "payable_amount": {
+        "atomic": "12014718",
+        "decimals": 6,
+        "formatted": "12.014718"
+      },
+      "payment_asset_id": "USDT",
+      "expires_at": "2026-12-17T10:20:00Z"
+    }
+  }
+  ```
+</Accordion>
+
+<Accordion title="invoice.payment_detected">
+  ```json
+  {
+    "type": "invoice.payment_detected",
+    "data": {
+      "invoice_id": "0193a8f4-2b10-7c00-8000-000000000002",
+      "store_id": "0193a8f4-2b10-7c00-8000-000000000000",
+      "paid_amount": {
+        "atomic": "10000000",
+        "decimals": 6,
+        "formatted": "10"
+      },
+      "remaining_amount": {
+        "atomic": "2014718",
+        "decimals": 6,
+        "formatted": "2.014718"
+      },
+      "status": "CONFIRMING",
+      "additional_status": "PARTIALLY_PAID"
+    }
+  }
+  ```
+</Accordion>
+
+<Accordion title="invoice.confirmation_started">
+  ```json
+  {
+    "type": "invoice.confirmation_started",
+    "data": {
+      "invoice_id": "0193a8f4-2b10-7c00-8000-000000000002",
+      "store_id": "0193a8f4-2b10-7c00-8000-000000000000"
+    }
+  }
+  ```
+</Accordion>
+
+<Accordion title="invoice.paid">
+  ```json
+  {
+    "type": "invoice.paid",
+    "data": {
+      "invoice_id": "0193a8f4-2b10-7c00-8000-000000000002",
+      "store_id": "0193a8f4-2b10-7c00-8000-000000000000",
+      "paid_amount": {
+        "atomic": "12014718",
+        "decimals": 6,
+        "formatted": "12.014718"
+      },
+      "status": "PAID"
+    }
+  }
+  ```
+</Accordion>
+
+<Accordion title="invoice.expired">
+  ```json
+  {
+    "type": "invoice.expired",
+    "data": {
+      "invoice_id": "0193a8f4-2b10-7c00-8000-000000000002",
+      "store_id": "0193a8f4-2b10-7c00-8000-000000000000"
+    }
+  }
+  ```
+</Accordion>
+
 ## Process a verified event
 
 1. Check that `event.data.storeId` matches the intended store. Save the verified event and its delivery ID together in a durable queue or database before acknowledging it.

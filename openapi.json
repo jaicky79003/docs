@@ -333,7 +333,7 @@
           {
             "name": "x-api-key",
             "in": "header",
-            "description": "Public or secret API key",
+            "description": "Sandbox API key for your store",
             "required": true,
             "schema": {
               "type": "string"
@@ -793,7 +793,7 @@
       },
       "CreateInvoiceDto": {
         "type": "object",
-        "description": "Create invoice request DTO (creates payment + invoice atomically)",
+        "description": "Create a payment intent and its invoice in one request.",
         "required": [
           "pricing_amount",
           "pricing_currency",
@@ -811,7 +811,7 @@
               "null"
             ],
             "description": "Merchant custom order identifier",
-            "example": "order_123"
+            "example": "demo-1042"
           },
           "network_id": {
             "$ref": "#/components/schemas/NetworkId",
@@ -819,8 +819,8 @@
           },
           "pricing_amount": {
             "type": "string",
-            "description": "Payment amount in base currency (e.g. \"100.50\")",
-            "example": "100.50"
+            "description": "Payment amount in base currency (e.g. \"12.00\")",
+            "example": "12.00"
           },
           "pricing_currency": {
             "$ref": "#/components/schemas/PricingCurrency",
@@ -838,7 +838,7 @@
       },
       "CreateInvoiceForPaymentIntentDto": {
         "type": "object",
-        "description": "Create invoice for a payment request DTO",
+        "description": "Choose a payment asset for an existing payment intent.",
         "required": [
           "asset_id",
           "network_id"
@@ -856,7 +856,7 @@
       },
       "CreatePaymentIntentDto": {
         "type": "object",
-        "description": "Create payment request DTO",
+        "description": "Set the order price and checkout details.",
         "required": [
           "pricing_currency",
           "pricing_amount"
@@ -876,7 +876,7 @@
               "null"
             ],
             "description": "Merchant's custom order identifier",
-            "example": "order_456"
+            "example": "demo-1042"
           },
           "payment_title": {
             "type": [
@@ -884,12 +884,12 @@
               "null"
             ],
             "description": "Optional custom payment title",
-            "example": "Order #123"
+            "example": "Order demo-1042"
           },
           "pricing_amount": {
             "type": "string",
-            "description": "PaymentIntent amount in base currency (e.g. \"100.50\")",
-            "example": "100.50"
+            "description": "PaymentIntent amount in base currency (e.g. \"12.00\")",
+            "example": "12.00"
           },
           "pricing_currency": {
             "$ref": "#/components/schemas/PricingCurrency",
@@ -915,7 +915,7 @@
           "address": {
             "type": "string",
             "description": "Blockchain address",
-            "example": "TR7NHqjeKQxGTCi8q8ZY4pL8otSzgjLj6t"
+            "example": "EXAMPLE_TEST_ADDRESS"
           },
           "explorer_url": {
             "type": [
@@ -923,7 +923,7 @@
               "null"
             ],
             "description": "Explorer URL for the address",
-            "example": "https://tronscan.org/#/address/TR7NHqjeKQxGTCi8q8ZY4pL8otSzgjLj6t"
+            "example": "https://example.com/address/EXAMPLE_TEST_ADDRESS"
           }
         }
       },
@@ -940,12 +940,12 @@
               "null"
             ],
             "description": "Explorer URL for the transaction",
-            "example": "https://tronscan.org/#/transaction/0x123abc456def..."
+            "example": "https://example.com/transaction/EXAMPLE_TX_HASH"
           },
           "hash": {
             "type": "string",
             "description": "Transaction hash",
-            "example": "0x123abc456def..."
+            "example": "EXAMPLE_TX_HASH"
           }
         }
       },
@@ -977,7 +977,7 @@
       },
       "FiatCurrencyId": {
         "type": "string",
-        "description": "Fiat currency identifier matching gRPC asset.shared.v1.FiatCurrencyId",
+        "description": "Fiat currency code.",
         "enum": [
           "USD",
           "EUR",
@@ -993,7 +993,7 @@
       },
       "InvoiceAdditionalStatus": {
         "type": "string",
-        "description": "Invoice additional status enumeration matching gRPC billing shared InvoiceAdditionalStatus",
+        "description": "Additional payment information alongside the invoice status.",
         "enum": [
           "OVERPAID",
           "PARTIALLY_PAID",
@@ -1052,7 +1052,7 @@
       },
       "InvoiceDto": {
         "type": "object",
-        "description": "Invoice response DTO matching gRPC Invoice message",
+        "description": "Invoice details and payment progress.",
         "required": [
           "id",
           "store_id",
@@ -1103,7 +1103,7 @@
           "checkout_url": {
             "type": "string",
             "description": "Hosted checkout URL",
-            "example": "https://checkout.jamsrpay.com/p/pay_123"
+            "example": "https://example.com/invoice/0193a8f4-2b10-7c00-8000-000000000002"
           },
           "confirmations": {
             "oneOf": [
@@ -1146,7 +1146,7 @@
           "id": {
             "type": "string",
             "description": "Unique invoice identifier",
-            "example": "inv_clxyz123abc"
+            "example": "0193a8f4-2b10-7c00-8000-000000000002"
           },
           "network_id": {
             "$ref": "#/components/schemas/NetworkId",
@@ -1181,7 +1181,7 @@
           "store_id": {
             "type": "string",
             "description": "Store identifier",
-            "example": "store_123"
+            "example": "0193a8f4-2b10-7c00-8000-000000000000"
           },
           "transactions": {
             "type": "array",
@@ -1205,12 +1205,12 @@
               "null"
             ],
             "description": "Merchant custom external order ID",
-            "example": "order_456"
+            "example": "demo-1042"
           },
           "id": {
             "type": "string",
             "description": "PaymentIntent identifier",
-            "example": "pay_123"
+            "example": "0193a8f4-2b10-7c00-8000-000000000001"
           },
           "redirect_url": {
             "type": [
@@ -1224,7 +1224,7 @@
       },
       "InvoiceStatus": {
         "type": "string",
-        "description": "Invoice status enumeration matching gRPC billing shared InvoiceStatus",
+        "description": "Current invoice status.",
         "enum": [
           "AWAITING_PAYMENT",
           "PAID",
@@ -1234,7 +1234,7 @@
       },
       "InvoiceTransaction": {
         "type": "object",
-        "description": "Invoice transaction DTO matching gRPC InvoiceTransaction",
+        "description": "A blockchain transaction associated with the invoice.",
         "required": [
           "block_number"
         ],
@@ -1321,7 +1321,7 @@
       },
       "Money": {
         "type": "object",
-        "description": "Money representation matching gRPC shared Money type",
+        "description": "An amount in display and base units.",
         "required": [
           "currency",
           "decimals",
@@ -1333,7 +1333,7 @@
           "atomic": {
             "type": "string",
             "description": "Atomic integer amount as string",
-            "example": "1000000"
+            "example": "1200"
           },
           "currency": {
             "type": "string",
@@ -1344,18 +1344,18 @@
             "type": "integer",
             "format": "int32",
             "description": "Number of decimal places",
-            "example": 6,
+            "example": 2,
             "minimum": 0
           },
           "display": {
             "type": "string",
             "description": "Human-readable display string",
-            "example": "1.000000 USD"
+            "example": "12.00 USD"
           },
           "formatted": {
             "type": "string",
             "description": "Formatted decimal amount as string",
-            "example": "1.000000"
+            "example": "12.00"
           }
         }
       },
@@ -1381,7 +1381,7 @@
       },
       "PaymentIntentDto": {
         "type": "object",
-        "description": "PaymentIntent response DTO matching gRPC PaymentIntent message",
+        "description": "Order details and hosted checkout URL.",
         "required": [
           "id",
           "store_id",
@@ -1393,7 +1393,7 @@
           "checkout_url": {
             "type": "string",
             "description": "Hosted checkout URL",
-            "example": "https://checkout.jamsrpay.com/p/pay_123"
+            "example": "https://example.com/checkout/0193a8f4-2b10-7c00-8000-000000000001"
           },
           "created_at": {
             "type": [
@@ -1425,12 +1425,12 @@
               "null"
             ],
             "description": "Merchant's custom order identifier",
-            "example": "order_456"
+            "example": "demo-1042"
           },
           "id": {
             "type": "string",
             "description": "Unique payment identifier",
-            "example": "pay_clxyz123abc"
+            "example": "0193a8f4-2b10-7c00-8000-000000000001"
           },
           "payment_title": {
             "type": [
@@ -1438,7 +1438,7 @@
               "null"
             ],
             "description": "Optional custom payment title",
-            "example": "Order #123"
+            "example": "Order demo-1042"
           },
           "pricing_amount": {
             "oneOf": [
@@ -1481,13 +1481,13 @@
           "store_id": {
             "type": "string",
             "description": "Store identifier",
-            "example": "store_123"
+            "example": "0193a8f4-2b10-7c00-8000-000000000000"
           }
         }
       },
       "PaymentIntentStatus": {
         "type": "string",
-        "description": "Payment intent status enumeration matching gRPC billing payment intent PaymentIntentStatus",
+        "description": "Current payment intent status.",
         "enum": [
           "AWAITING_PAYMENT",
           "SUCCEEDED",
@@ -1505,7 +1505,7 @@
             "description": "Cryptocurrency pricing currency"
           }
         ],
-        "description": "Pricing currency matching gRPC billing.shared.v1.PricingCurrency (fiat + crypto)"
+        "description": "Fiat or cryptocurrency used to price the order."
       },
       "StoreAssetDto": {
         "type": "object",
@@ -1539,7 +1539,7 @@
           "id": {
             "type": "string",
             "description": "Store identifier",
-            "example": "store_123"
+            "example": "0193a8f4-2b10-7c00-8000-000000000000"
           },
           "logo_url": {
             "type": [

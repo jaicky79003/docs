@@ -66,4 +66,56 @@ Save the returned `id` with your order. Use `checkout_url` to open checkout and 
 
 The request playground sends requests directly from your browser. If the browser blocks a custom header such as `Idempotency-Key`, run the request from your server or use cURL.
 
+### Example error responses
+
+These [SDK examples](https://github.com/JamsrPay/sdks/blob/main/fixtures/problem-details.json) show how the response body can vary by endpoint.
+
+<Accordion title="400 · Bad Request">
+  ```json
+  {
+    "type": "https://errors.jamsrpay.com/validation-error",
+    "title": "Bad Request",
+    "status": 400,
+    "detail": "pricing_amount must be a positive decimal string",
+    "code": "VALIDATION_ERROR",
+    "request_id": "req_01JABC123"
+  }
+  ```
+</Accordion>
+
+<Accordion title="401 · Unauthorized">
+  ```json
+  {
+    "type": "https://errors.jamsrpay.com/unauthorized",
+    "title": "Unauthorized",
+    "status": 401,
+    "detail": "Missing or invalid API key",
+    "code": "UNAUTHORIZED",
+    "request_id": "req_01JAUTH401"
+  }
+  ```
+</Accordion>
+
+<Accordion title="404 · Asset not found: DOGE">
+  ```json
+  {
+    "code": "NOT_FOUND",
+    "message": "Asset not found: DOGE"
+  }
+  ```
+</Accordion>
+
+<Accordion title="500 · Internal Server Error">
+  ```json
+  {
+    "type": "https://errors.jamsrpay.com/internal-error",
+    "title": "Internal Server Error",
+    "status": 500,
+    "detail": "Upstream service temporarily unavailable",
+    "code": "INTERNAL_ERROR",
+    "request_id": "req_01JERR500"
+  }
+  ```
+</Accordion>
+
 Each endpoint lists its documented responses. See the [official OpenAPI specification](https://github.com/JamsrPay/sdks/blob/main/specs/public.openapi.json) for the HTTP contract.

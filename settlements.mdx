@@ -21,6 +21,12 @@ After your customer pays **10 USDT**, the invoice details show the following amo
 
 JamsrPay automatically updates **Paid Amount** and **Due Amount** as it receives payments. **Payable Amount** stays the same.
 
-In this example, checkout asks the customer to send the remaining **2.014718 USDT**. If they send another **2 USDT**, the total paid increases to **12 USDT** and the balance drops to **0.014718 USDT**.
+| Payment progress | Paid (USDT) | Due (USDT) |
+| --- | ---: | ---: |
+| Before payment | 0 | 12.014718 |
+| After the first 10 USDT | 10 | 2.014718 |
+| After the remaining 2.014718 USDT | 12.014718 | 0 |
+
+If the customer sends only **2 USDT** in the second transfer, checkout still shows **0.014718 USDT** due.
 
 While the invoice is open, your customer can see the remaining balance at checkout. See [Payment statuses](/lifecycle) for what happens when the invoice is paid in full or expires.
