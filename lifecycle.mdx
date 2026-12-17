@@ -7,20 +7,32 @@ A **payment intent** tracks the checkout as a whole. An **invoice** tracks the p
 
 ## Invoice payment flow
 
-```mermaid
-flowchart TD
-    A["Awaiting payment"] -->|Payment detected| B["Confirming"]
-    B -->|Full payment confirmed| C["Paid"]
-    A -->|Deadline reached with a balance due| D["Expired"]
-    classDef waiting fill:#FFF4CF,stroke:#D79B14,color:#724600
-    classDef pending fill:#E8F0FF,stroke:#2D5BE6,color:#163C91
-    classDef paid fill:#DDF8EB,stroke:#17845A,color:#09563B
-    classDef expired fill:#FFE8E8,stroke:#CA4949,color:#8F2020
-    class A waiting
-    class B pending
-    class C paid
-    class D expired
-```
+<div className="jp-invoice-flow">
+  <div className="jp-desktop-light">
+    <img
+      src="/images/invoice-flow.svg"
+      alt="An invoice awaits payment. A detected transfer enters confirmation. Once the full amount is confirmed, including any remaining balance, the invoice is paid. At the deadline, an unpaid invoice expires. If part was paid, the expired invoice keeps the additional Partially paid status."
+    />
+  </div>
+  <div className="jp-desktop-dark">
+    <img
+      src="/images/invoice-flow-dark.svg"
+      alt="An invoice awaits payment. A detected transfer enters confirmation. Once the full amount is confirmed, including any remaining balance, the invoice is paid. At the deadline, an unpaid invoice expires. If part was paid, the expired invoice keeps the additional Partially paid status."
+    />
+  </div>
+  <div className="jp-mobile-light">
+    <img
+      src="/images/invoice-flow-mobile.svg"
+      alt="An invoice awaits payment. A detected transfer enters confirmation. Once the full amount is confirmed, including any remaining balance, the invoice is paid. At the deadline, an unpaid invoice expires. If part was paid, the expired invoice keeps the additional Partially paid status."
+    />
+  </div>
+  <div className="jp-mobile-dark">
+    <img
+      src="/images/invoice-flow-mobile-dark.svg"
+      alt="An invoice awaits payment. A detected transfer enters confirmation. Once the full amount is confirmed, including any remaining balance, the invoice is paid. At the deadline, an unpaid invoice expires. If part was paid, the expired invoice keeps the additional Partially paid status."
+    />
+  </div>
+</div>
 
 ## Invoice statuses
 

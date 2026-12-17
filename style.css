@@ -114,3 +114,42 @@ ul.jp-assets img {
     grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 }
+
+/* Switch the invoice diagram by available article width and site theme. */
+.jp-invoice-flow {
+  container-type: inline-size;
+  margin: 1.5rem 0;
+}
+.jp-invoice-flow > div {
+  display: none;
+}
+.jp-invoice-flow img {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: 0 auto;
+}
+.jp-invoice-flow > .jp-desktop-light {
+  display: block;
+}
+.dark .jp-invoice-flow > .jp-desktop-light {
+  display: none;
+}
+.dark .jp-invoice-flow > .jp-desktop-dark {
+  display: block;
+}
+@container (max-width: 579px) {
+  .jp-invoice-flow > .jp-desktop-light,
+  .dark .jp-invoice-flow > .jp-desktop-dark {
+    display: none;
+  }
+  .jp-invoice-flow > .jp-mobile-light,
+  .dark .jp-invoice-flow > .jp-mobile-dark {
+    display: block;
+    max-width: 400px;
+    margin: 0 auto;
+  }
+  .dark .jp-invoice-flow > .jp-mobile-light {
+    display: none;
+  }
+}
