@@ -1,21 +1,25 @@
 ---
 title: "JamsrPay Crypto Payment Gateway"
 sidebarTitle: "Overview"
-description: "Build and test crypto checkout for your website or app in the JamsrPay sandbox."
+description: "Accept cryptocurrency payments on your website, in your app, or through your online store."
 ---
 
-You set the invoice amount and choose a supported currency, such as **USD**, **USDT**, or **EUR**. At hosted checkout, your customer chooses a cryptocurrency and network your store accepts.
+Create a payment link without writing code, connect your store with an official plugin or SDK, or build a custom checkout with the JamsrPay API.
+
+Set your prices in a supported fiat currency or cryptocurrency, such as **USD**, **EUR**, or **USDT**. At checkout, customers choose from the cryptocurrencies and networks you accept.
 
 <Columns cols={2}>
-  <Card title="Set up your store" img="/images/store.svg" href="/onboarding" cta="Start merchant onboarding">
-    Choose currencies, create a payment link, and test checkout without writing code.
+  <Card title="Set up your store" img="/images/store.svg" href="/onboarding" cta="Get started">
+    Create your account, configure your store, and accept your first test payment in the sandbox.
   </Card>
   <Card title="Integrate JamsrPay" img="/images/integration.svg" href="/integrations" cta="Explore integrations">
-    Choose an SDK or connect a platform plugin to your sandbox store.
+    Connect your website or app to JamsrPay using a plugin, an SDK, or the API.
   </Card>
 </Columns>
 
 ## Supported currencies and networks
+
+You can accept the same cryptocurrency on multiple networks. For example, you can offer USDT on both TRON and Ethereum.
 
 <ul className="jp-assets not-prose" aria-label="Featured cryptocurrencies">
   <li><img src="/images/assets/btc.svg" alt="" width="32" height="32" />BTC</li>
@@ -97,33 +101,19 @@ Here’s how a customer pays through JamsrPay’s hosted checkout. Use only test
   </li>
 </ol>
 
-## Why JamsrPay?
+## Quick links
 
 <Columns cols={2}>
-  <Card title="Invoice amounts" icon="wallet" href="/settlements">
-    See how much your customer has paid and how much is still due.
+  <Card title="For merchants" icon="store">
+    - [Create a payment link](/payment-links)
+    - [Set up payout wallets](/wallets)
+    - [Make a test payment](/test-payment)
+    - [Understand payment statuses](/lifecycle)
   </Card>
-  <Card title="Multiple networks" icon="network-wired" href="https://sandbox.jamsrpay.com/currencies">
-    Offer customers a choice of networks for assets such as USDT.
-  </Card>
-  <Card title="Flexible pricing" icon="tags" href="/api/create-payment-intent">
-    Keep your catalog in fiat or set prices directly in crypto.
-  </Card>
-  <Card title="Checkout options" icon="code" href="/integrations">
-    Use a commerce plugin, send customers to hosted checkout, or build your own payment screen.
+  <Card title="For developers" icon="code">
+    - [SDK quickstart](/quickstart)
+    - [API reference](/api/overview)
+    - [Set up webhooks](/webhook-setup)
+    - [Integration options](/integrations)
   </Card>
 </Columns>
-
-## Manage payments
-
-| If you need to… | Read the guide |
-| --- | --- |
-| Decide what to do when a customer sends only part of the amount | [Payment statuses](/lifecycle) |
-| Track an order after the customer closes checkout | [Set up webhooks](/webhook-setup) |
-| Check the remaining balance after a partial payment | [Invoice amounts](/settlements) |
-
-## Developer resources
-
-- [SDK quickstart](/quickstart) — List sandbox assets and create a hosted checkout.
-- [SDKs and plugins](/integrations) — Find your language or commerce platform.
-- [API reference](/api/overview) — Explore sandbox endpoints, headers, and responses.
