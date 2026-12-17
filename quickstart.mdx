@@ -1,65 +1,223 @@
 ---
 title: "Create your first sandbox checkout"
 sidebarTitle: "SDK quickstart"
-description: "Use the JavaScript SDK to open a hosted checkout, make a test payment, and check the result."
+description: "Create a hosted checkout, make a test payment, and check the result with JavaScript, Python, PHP, or Go."
 ---
 
-Use **Node.js 20 or later** on your server. You can run the first two steps without credentials. For another language, see [official SDKs](/integrations#official-sdks).
+Choose one language and use the same project directory throughout. You can install the SDK and check the sandbox connection without an API key. For other languages, see [all SDKs](/integrations#official-sdks).
 
 ## 1. Install the SDK
 
-Run this command in your project directory.
+<Tabs>
+  <Tab title="JavaScript">
+    Use Node.js 20 or later.
 
-```bash
-npm install @jamsrpay/sdk
-```
+    ```bash
+    npm install @jamsrpay/sdk
+    ```
+  </Tab>
+  <Tab title="Python">
+    Use Python 3.10 or later in a virtual environment.
+
+    ```bash
+    python3 -m pip install jamsrpay
+    ```
+  </Tab>
+  <Tab title="PHP">
+    Use PHP 8.1 or later with Composer and the cURL extension.
+
+    ```bash
+    composer require jamsrpay/jamsrpay-php
+    ```
+  </Tab>
+  <Tab title="Go">
+    Use Go 1.21 or later. Skip the first command in an existing module.
+
+    ```bash
+    go mod init example.com/checkout
+    go get github.com/JamsrPay/jamsrpay-go
+    ```
+  </Tab>
+</Tabs>
 
 ## 2. Check your connection
 
-Save this file as `assets.mjs` and run `node assets.mjs`.
+<Tabs>
+  <Tab title="JavaScript">
+    Save as `assets.mjs` and run `node assets.mjs`.
 
-```js assets.mjs
-import { JamsrPay } from "@jamsrpay/sdk";
+    ```js assets.mjs
+    import { JamsrPay } from "@jamsrpay/sdk";
 
-const client = new JamsrPay({ environment: "sandbox" });
-const assets = await client.assets.list();
-console.table(assets.map(({ id, name, status }) => ({ id, name, status })));
-```
+    const client = new JamsrPay({ environment: "sandbox" });
+    const assets = await client.assets.list();
+    console.table(assets.map(({ id, name, status }) => ({ id, name, status })));
+    ```
+  </Tab>
+  <Tab title="Python">
+    Save as `assets.py` and run `python3 assets.py`.
 
-You should see the sandbox catalog with columns for `id`, `name`, and `status`. Your store’s [enabled payment options](/currencies) can be a subset of this catalog.
+    ```python assets.py
+    from jamsrpay import JamsrPay
+
+    client = JamsrPay(environment="sandbox")
+    for asset in client.assets.list():
+        print(asset.id, asset.name, asset.status)
+    ```
+  </Tab>
+  <Tab title="PHP">
+    Save as `assets.php` and run `php assets.php`.
+
+    ```php assets.php
+    <?php
+    require __DIR__ . '/vendor/autoload.php';
+
+    use JamsrPay\JamsrPayClient;
+
+    $client = new JamsrPayClient(null, ['environment' => 'sandbox']);
+    foreach ($client->assets->list() as $asset) {
+        echo $asset['id'], ' ', $asset['name'], ' ', $asset['status'], PHP_EOL;
+    }
+    ```
+  </Tab>
+  <Tab title="Go">
+    Save as `assets.go` and run `go run assets.go`.
+
+    ```go assets.go
+    package main
+
+    import (
+        "context"
+        "fmt"
+        "log"
+        "github.com/JamsrPay/jamsrpay-go"
+    )
+
+    func main() {
+        client, err := jamsrpay.NewClient("", jamsrpay.WithEnvironment(jamsrpay.EnvironmentSandbox))
+        if err != nil { log.Fatal(err) }
+        assets, err := client.Assets.List(context.Background())
+        if err != nil { log.Fatal(err) }
+        for _, asset := range assets {
+            fmt.Println(asset.ID, asset.Name, asset.Status)
+        }
+    }
+    ```
+  </Tab>
+</Tabs>
+
+Expect a list of asset IDs, names, and statuses. Your store may accept only some of the [available payment options](/currencies).
 
 ## 3. Create a payment intent
 
-[Enable a payment option](/accepted-currencies) and [create a sandbox API key](/api-keys) for the same store. Set `JAMSRPAY_API_KEY` in your server environment. Keep this secret out of browser code and source control.
+[Enable a payment option](/accepted-currencies) and [create a sandbox API key](/api-keys) for the same store. Set `JAMSRPAY_API_KEY` in your server environment. Keep the key out of browser code and source control.
 
-Save the following as `checkout.mjs`. Run `node checkout.mjs demo-1042` to create a **12 USD** test order.
+The example creates a **12 USD** checkout for order `demo-1042`.
 
-```js checkout.mjs
-import { JamsrPay } from "@jamsrpay/sdk";
+<Tabs>
+  <Tab title="JavaScript">
+    Save as `checkout.mjs` and run `node checkout.mjs demo-1042`.
 
-const apiKey = process.env.JAMSRPAY_API_KEY;
-const orderId = process.argv[2];
-if (!apiKey?.startsWith("apisec_test_")) {
-  throw new Error("Set JAMSRPAY_API_KEY to a sandbox key");
-}
-if (!orderId) throw new Error("Pass an order ID");
+    ```js checkout.mjs
+    import { JamsrPay } from "@jamsrpay/sdk";
 
-const client = new JamsrPay({ environment: "sandbox", apiKey });
-const intent = await client.paymentIntents.create(
-  {
-    pricingAmount: "12.00",
-    pricingCurrency: "USD",
-    externalId: orderId,
-    paymentTitle: "Order " + orderId
-  },
-  { idempotencyKey: "checkout-" + orderId }
-);
+    const apiKey = process.env.JAMSRPAY_API_KEY;
+    const orderId = process.argv[2];
+    if (!apiKey?.startsWith("apisec_test_")) {
+      throw new Error("Set JAMSRPAY_API_KEY to a sandbox key");
+    }
+    if (!orderId) throw new Error("Pass an order ID");
 
-console.log("Payment intent ID", intent.id);
-console.log("Checkout URL", intent.checkoutUrl);
-```
+    const client = new JamsrPay({ environment: "sandbox", apiKey });
+    const intent = await client.paymentIntents.create(
+      {
+        pricingAmount: "12.00",
+        pricingCurrency: "USD",
+        externalId: orderId,
+        paymentTitle: "Order " + orderId
+      },
+      { idempotencyKey: "checkout-" + orderId }
+    );
 
-Save `intent.id` with your order before opening `intent.checkoutUrl`. Keep these test outputs private. The order ID is your reference. The payment intent ID identifies the JamsrPay checkout.
+    console.log("Payment intent ID", intent.id);
+    console.log("Checkout URL", intent.checkoutUrl);
+    ```
+  </Tab>
+  <Tab title="Python">
+    Save as `checkout.py` and run `python3 checkout.py demo-1042`.
+
+    ```python checkout.py
+    import os
+    import sys
+    from jamsrpay import JamsrPay, FiatCurrencyId, RequestOptions
+
+    order_id = sys.argv[1]
+    client = JamsrPay(api_key=os.environ["JAMSRPAY_API_KEY"], environment="sandbox")
+    intent = client.payment_intents.create(
+        pricing_amount="12.00",
+        pricing_currency=FiatCurrencyId.USD,
+        external_id=order_id,
+        payment_title="Order " + order_id,
+        options=RequestOptions(idempotency_key="checkout-" + order_id),
+    )
+    print(intent.id, intent.checkout_url)
+    ```
+  </Tab>
+  <Tab title="PHP">
+    Save as `checkout.php` and run `php checkout.php demo-1042`.
+
+    ```php checkout.php
+    <?php
+    require __DIR__ . '/vendor/autoload.php';
+
+    use JamsrPay\JamsrPayClient;
+    use JamsrPay\Enum\FiatCurrencyId;
+
+    $orderId = $argv[1] ?? throw new InvalidArgumentException("Pass an order ID");
+    $key = getenv('JAMSRPAY_API_KEY') ?: throw new RuntimeException("Missing API key");
+    $client = new JamsrPayClient($key, ['environment' => 'sandbox']);
+    $intent = $client->paymentIntents->create([
+        'pricing_amount' => '12.00',
+        'pricing_currency' => FiatCurrencyId::USD,
+        'external_id' => $orderId,
+        'payment_title' => 'Order ' . $orderId,
+    ], ['idempotencyKey' => 'checkout-' . $orderId]);
+    echo $intent['id'], ' ', $intent['checkout_url'], PHP_EOL;
+    ```
+  </Tab>
+  <Tab title="Go">
+    Save as `checkout.go` and run `go run checkout.go demo-1042`.
+
+    ```go checkout.go
+    package main
+
+    import (
+        "context"
+        "fmt"
+        "log"
+        "github.com/JamsrPay/jamsrpay-go"
+        "os"
+    )
+
+    func main() {
+        if len(os.Args) != 2 { log.Fatal("Pass an order ID") }
+        id := os.Args[1]
+        client, err := jamsrpay.NewClient(os.Getenv("JAMSRPAY_API_KEY"),
+            jamsrpay.WithEnvironment(jamsrpay.EnvironmentSandbox))
+        if err != nil { log.Fatal(err) }
+        intent, err := client.PaymentIntents.Create(context.Background(),
+            jamsrpay.CreatePaymentIntentParams{
+                PricingAmount: "12.00", PricingCurrency: "USD",
+                ExternalID: &id, PaymentTitle: jamsrpay.String("Order " + id),
+            }, jamsrpay.WithIdempotencyKey("checkout-" + id))
+        if err != nil { log.Fatal(err) }
+        fmt.Println(intent.ID, intent.CheckoutURL)
+    }
+    ```
+  </Tab>
+</Tabs>
+
+Save the returned **payment intent ID** with your order before opening the **checkout URL**. Keep both values private. The order ID is your reference, while the payment intent ID identifies the JamsrPay checkout.
 
 <Tip>
   To retry an interrupted request, run the same command with the same inputs. Use a new order ID for a new test. In your app, give each distinct checkout attempt its own idempotency key and reuse it only for retries of that attempt.
@@ -73,17 +231,72 @@ For a walkthrough, see [Make a test payment](/test-payment).
 
 ## 5. Check the result
 
-Save this file as `status.mjs`. Run `node status.mjs YOUR_INTENT_ID` with the payment intent ID printed in step 3.
+Replace `YOUR_INTENT_ID` with the payment intent ID from step 3.
 
-```js status.mjs
-import { JamsrPay } from "@jamsrpay/sdk";
+<Tabs>
+  <Tab title="JavaScript">
+    Save as `status.mjs` and run `node status.mjs YOUR_INTENT_ID`.
 
-const intentId = process.argv[2];
-if (!intentId) throw new Error("Pass the payment intent ID");
-const client = new JamsrPay({ environment: "sandbox" });
-const intent = await client.paymentIntents.get(intentId);
-console.log(intent.status);
-```
+    ```js status.mjs
+    import { JamsrPay } from "@jamsrpay/sdk";
+
+    const intentId = process.argv[2];
+    if (!intentId) throw new Error("Pass the payment intent ID");
+    const client = new JamsrPay({ environment: "sandbox" });
+    const intent = await client.paymentIntents.get(intentId);
+    console.log(intent.status);
+    ```
+  </Tab>
+  <Tab title="Python">
+    Save as `status.py` and run `python3 status.py YOUR_INTENT_ID`.
+
+    ```python status.py
+    import sys
+    from jamsrpay import JamsrPay
+
+    client = JamsrPay(environment="sandbox")
+    print(client.payment_intents.get(sys.argv[1]).status)
+    ```
+  </Tab>
+  <Tab title="PHP">
+    Save as `status.php` and run `php status.php YOUR_INTENT_ID`.
+
+    ```php status.php
+    <?php
+    require __DIR__ . '/vendor/autoload.php';
+
+    use JamsrPay\JamsrPayClient;
+
+    $id = $argv[1] ?? throw new InvalidArgumentException("Pass the payment intent ID");
+    $client = new JamsrPayClient(null, ['environment' => 'sandbox']);
+    echo $client->paymentIntents->get($id)['status'], PHP_EOL;
+    ```
+  </Tab>
+  <Tab title="Go">
+    Save as `status.go` and run `go run status.go YOUR_INTENT_ID`.
+
+    ```go status.go
+    package main
+
+    import (
+        "context"
+        "fmt"
+        "log"
+        "github.com/JamsrPay/jamsrpay-go"
+        "os"
+    )
+
+    func main() {
+        if len(os.Args) != 2 { log.Fatal("Pass the payment intent ID") }
+        client, err := jamsrpay.NewClient("", jamsrpay.WithEnvironment(jamsrpay.EnvironmentSandbox))
+        if err != nil { log.Fatal(err) }
+        intent, err := client.PaymentIntents.Get(context.Background(), os.Args[1])
+        if err != nil { log.Fatal(err) }
+        fmt.Println(intent.Status)
+    }
+    ```
+  </Tab>
+</Tabs>
 
 Expect `AWAITING_PAYMENT` while checkout is open and `SUCCEEDED` after a successful payment. An expired checkout shows `EXPIRED`.
 
