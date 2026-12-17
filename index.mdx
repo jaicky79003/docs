@@ -32,7 +32,7 @@ You set the invoice amount and choose a supported currency, such as **USD**, **U
 
 ## How JamsrPay works
 
-In hosted checkout, JamsrPay guides the customer through asset selection and payment. Use only test funds in the sandbox.
+Here’s how a customer pays through JamsrPay’s hosted checkout. Use only test funds in the sandbox.
 
 <ol className="jp-flow not-prose" aria-label="Payment flow">
   <li>
@@ -40,9 +40,9 @@ In hosted checkout, JamsrPay guides the customer through asset selection and pay
       <path d="M3 10l2-6h14l2 6M5 13v8h14v-8M3 10a3 3 0 006 0 3 3 0 006 0 3 3 0 006 0M10 21v-5h4v5" />
     </svg>
     <div>
-      <span>01 · Store</span>
-      <div className="jp-title">Create a payment intent</div>
-      <div>Your server sends JamsrPay the order total and the currency you used to set the price.</div>
+      <span>01 · Merchant</span>
+      <div className="jp-title">Create a payment request</div>
+      <div>Set the amount and currency, then share a payment link or start checkout through the API.</div>
     </div>
   </li>
   <li>
@@ -51,8 +51,8 @@ In hosted checkout, JamsrPay guides the customer through asset selection and pay
     </svg>
     <div>
       <span>02 · Customer</span>
-      <div className="jp-title">Choose how to pay</div>
-      <div>The customer selects an available asset and network, such as USDT on TRON.</div>
+      <div className="jp-title">Choose a cryptocurrency</div>
+      <div>Your customer selects a cryptocurrency and network your store accepts, such as USDT on TRON.</div>
     </div>
   </li>
   <li>
@@ -61,8 +61,8 @@ In hosted checkout, JamsrPay guides the customer through asset selection and pay
     </svg>
     <div>
       <span>03 · JamsrPay</span>
-      <div className="jp-title">Issue an invoice</div>
-      <div>JamsrPay displays the invoice address, amount, and payment deadline.</div>
+      <div className="jp-title">Generate an invoice</div>
+      <div>JamsrPay shows the exact amount to send, the deposit address, and the payment deadline.</div>
     </div>
   </li>
   <li>
@@ -71,8 +71,8 @@ In hosted checkout, JamsrPay guides the customer through asset selection and pay
     </svg>
     <div>
       <span>04 · Customer</span>
-      <div className="jp-title">Send crypto</div>
-      <div>The customer sends the requested amount from their wallet on the selected network.</div>
+      <div className="jp-title">Make the payment</div>
+      <div>Your customer sends the exact amount to the deposit address on the selected network.</div>
     </div>
   </li>
   <li>
@@ -81,8 +81,8 @@ In hosted checkout, JamsrPay guides the customer through asset selection and pay
     </svg>
     <div>
       <span>05 · JamsrPay</span>
-      <div className="jp-title">Track confirmations</div>
-      <div>JamsrPay tracks the transfer and updates the invoice as the network confirms it.</div>
+      <div className="jp-title">Confirm the transaction</div>
+      <div>JamsrPay detects the transfer and tracks the required blockchain confirmations.</div>
     </div>
   </li>
   <li>
@@ -91,8 +91,8 @@ In hosted checkout, JamsrPay guides the customer through asset selection and pay
     </svg>
     <div>
       <span>06 · Merchant</span>
-      <div className="jp-title">Verify payment</div>
-      <div>Your server verifies the paid invoice and matches it to the test order before simulating fulfillment.</div>
+      <div className="jp-title">Receive payment confirmation</div>
+      <div>You can check the payment status in your dashboard or set up webhooks for automatic updates.</div>
     </div>
   </li>
 </ol>
