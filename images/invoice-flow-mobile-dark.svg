@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="356" height="740" viewBox="0 0 356 740" font-family="Arial, sans-serif">
 <title>Invoice payment flow</title>
-<desc>A detected payment enters confirmation. If the customer pays only part of the total, the invoice shows Awaiting payment with a Partially paid badge. Each additional partial payment reduces the amount due. Once the full amount is confirmed, the invoice shows Paid. If the deadline passes with a balance due, the invoice shows Expired and keeps any Partially paid badge.</desc>
+<desc>When JamsrPay detects a transaction, the invoice shows Confirming. If the customer pays only part of the total, the invoice shows Awaiting payment with a Partially paid badge. Each additional partial payment reduces the amount due. Once the full amount is confirmed, the invoice shows Paid. If the deadline passes with a balance due, the invoice shows Expired and keeps any Partially paid badge.</desc>
 <defs><pattern id="dots" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="8" cy="8" r="1" fill="#233045"/></pattern></defs>
 <rect x=".5" y=".5" width="355" height="739" rx="18" fill="#101824" stroke="#303E54"/>
 <rect x="1" y="1" width="354" height="738" rx="18" fill="url(#dots)"/>
@@ -18,18 +18,19 @@
 <path d="M181 316h10l-5 8z" fill="#FFCA6A"/>
 <path d="M217 504h10l-5 8z" fill="#FF949E"/>
 <path d="M257 316h10l-5 8z" fill="#FFCA6A"/>
-<rect x="101.88" y="89.0" width="124.24000000000001" height="22" rx="7" fill="#101824"/>
-<text x="164" y="104.42" text-anchor="middle" font-size="13" font-weight="400" fill="#CED9EA">Payment detected</text>
+<rect x="88.1" y="89.0" width="151.8" height="22" rx="7" fill="#101824"/>
+<text x="164" y="104.42" text-anchor="middle" font-size="13" font-weight="400" fill="#CED9EA">Transaction detected</text>
 <rect x="3.104999999999997" y="236.0" width="89.79" height="38" rx="7" fill="#101824"/>
 <text x="48" y="251.42" text-anchor="middle" font-size="13" font-weight="400" fill="#CED9EA">Full amount</text>
 <text x="48" y="267.42" text-anchor="middle" font-size="13" font-weight="400" fill="#CED9EA">confirmed</text>
 <rect x="154.885" y="247.0" width="62.230000000000004" height="38" rx="7" fill="#101824"/>
 <text x="186" y="262.42" text-anchor="middle" font-size="13" font-weight="400" fill="#CED9EA">Balance</text>
 <text x="186" y="278.42" text-anchor="middle" font-size="13" font-weight="400" fill="#CED9EA">due</text>
-<rect x="230.885" y="239.0" width="62.230000000000004" height="54" rx="7" fill="#101824"/>
-<text x="262" y="254.42" text-anchor="middle" font-size="13" font-weight="400" fill="#CED9EA">Another</text>
-<text x="262" y="270.42" text-anchor="middle" font-size="13" font-weight="400" fill="#CED9EA">partial</text>
-<text x="262" y="286.42" text-anchor="middle" font-size="13" font-weight="400" fill="#CED9EA">payment</text>
+<rect x="220.55" y="231.0" width="82.9" height="70" rx="7" fill="#101824"/>
+<text x="262" y="246.42" text-anchor="middle" font-size="13" font-weight="400" fill="#CED9EA">Additional</text>
+<text x="262" y="262.42" text-anchor="middle" font-size="13" font-weight="400" fill="#CED9EA">partial</text>
+<text x="262" y="278.42" text-anchor="middle" font-size="13" font-weight="400" fill="#CED9EA">payment</text>
+<text x="262" y="294.42" text-anchor="middle" font-size="13" font-weight="400" fill="#CED9EA">received</text>
 <rect x="65.10499999999999" y="416.0" width="89.79" height="70" rx="7" fill="#101824"/>
 <text x="110" y="431.42" text-anchor="middle" font-size="13" font-weight="400" fill="#CED9EA">Remaining</text>
 <text x="110" y="447.42" text-anchor="middle" font-size="13" font-weight="400" fill="#CED9EA">amount paid</text>
@@ -74,6 +75,6 @@
 <circle cx="155" cy="655" r="14" fill="#FF949E" opacity=".11"/>
 <path transform="translate(155 655) scale(0.84) translate(-12 -12)" d="M6 3h12M6 21h12M7 3v4l5 5 5-5V3M7 21v-4l5-5 5 5v4M10 18h4" fill="none" stroke="#FF949E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
 <text x="203" y="659.76" text-anchor="middle" font-size="14" font-weight="700" fill="#F2F6FF">Expired</text>
-<rect x="130.0" y="676" width="112" height="24" rx="12" fill="#CED9EA" opacity=".1"/>
-<text x="186" y="693" text-anchor="middle" font-size="12" font-weight="700" fill="#CED9EA">No payment</text>
+<rect x="108.0" y="676" width="156" height="24" rx="12" fill="#CED9EA" opacity=".1"/>
+<text x="186" y="693" text-anchor="middle" font-size="12" font-weight="700" fill="#CED9EA">No payment received</text>
 </svg>
