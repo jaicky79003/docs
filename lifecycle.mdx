@@ -1,48 +1,58 @@
 ---
-title: "Payment lifecycle"
-description: "Track a hosted checkout and its invoice, then decide when to complete a test order."
+title: "Payment statuses"
+description: "Learn what each payment status means and when you can deliver an order."
 ---
 
-A [payment intent](/api/get-payment-intent) records the price and checkout session. An [invoice](/api/get-invoice) tracks payment in a particular asset on a particular network. Save both IDs against your order when you use hosted checkout.
+A **payment intent** tracks the checkout as a whole. An **invoice** tracks the payment in the cryptocurrency and network the customer selected.
 
-For a walkthrough without code, see [Make a test payment](/test-payment).
+## How an invoice progresses
 
-## Payment intent status
+A typical payment follows the path to **Paid**. If the payment deadline passes before the customer pays, the invoice can expire.
 
-| Status | Recommended action |
-| --- | --- |
-| `AWAITING_PAYMENT` | Let the customer continue checkout. |
-| `SUCCEEDED` | Match the associated invoice to the order. |
-| `EXPIRED` | Stop offering this checkout. Review earlier transfers before starting another attempt. |
-
-## Invoice status
-
-| Status | Recommended action |
-| --- | --- |
-| `AWAITING_PAYMENT` | Show the address, asset, network, and remaining amount when available. |
-| `CONFIRMING` | Show confirmation progress and hold fulfillment. |
-| `PAID` | Verify the invoice against your order before completing it. |
-| `EXPIRED` | Hide the payment instructions and review any funds received. |
-
-The optional SDK field `additionalStatus` gives more context. For `PARTIALLY_PAID`, check `amounts.due` and pending confirmations before asking for another transfer. Route `OVERPAID` and `MARKED_PAID` to manual review.
-
-## Show progress
-
-Use the [invoice event stream](/api/stream-invoice-events) to update a checkout screen. In this example, `client` is your sandbox SDK client and `invoiceId` is the saved invoice ID.
-
-```js
-for await (const update of client.invoices.streamEvents(invoiceId)) {
-  console.log(update.status, update.paidAmount?.display);
-  if (["PAID", "EXPIRED"].includes(update.status)) break;
-}
+```mermaid
+flowchart TD
+    A["Awaiting payment"] -->|Transfer detected| B["Confirming"]
+    B -->|Confirmations complete| C["Paid"]
+    A -->|Deadline passes without payment| D["Expired"]
+    classDef waiting fill:#FFF4CF,stroke:#D79B14,color:#724600
+    classDef pending fill:#E8F0FF,stroke:#2D5BE6,color:#163C91
+    classDef paid fill:#DDF8EB,stroke:#17845A,color:#09563B
+    classDef expired fill:#FFE8E8,stroke:#CA4949,color:#8F2020
+    class A waiting
+    class B pending
+    class C paid
+    class D expired
 ```
 
-If the stream disconnects, fetch the latest invoice. Use [signed webhooks](/webhooks) for updates after the customer leaves checkout.
+## Invoice statuses
 
-## Complete an order once
+| Status | What it means |
+| --- | --- |
+| **Awaiting payment** | The invoice is ready and waiting for the customer to pay. |
+| **Confirming** | JamsrPay has detected a transfer. Wait for the required blockchain confirmations before delivering the order. |
+| **Paid** | The invoice is marked as paid. Check the amount and order details before delivery. |
+| **Expired** | The payment deadline has passed. Check for any transfers before requesting another payment. |
 
-1. Retrieve the invoice on your server. Match its ID, `storeId`, asset, network, and original price to the saved order. For hosted checkout, check `paymentIntent.id` and the order reference if supplied.
-2. Require `PAID` and review any discrepancy or missing evidence. A redirect alone cannot prove payment.
-3. Record completion and queue fulfillment in one database transaction with a unique constraint on the order ID. Repeated deliveries should leave the order unchanged.
+## Additional payment statuses
 
-[Reconcile the transfer](/settlements) to confirm your test records agree.
+An invoice can also show one of these details alongside its main status.
+
+| Status | What to check |
+| --- | --- |
+| **Partially paid** | The amount received is less than the amount due. Check for pending transfers before asking for the balance. |
+| **Overpaid** | The amount received exceeds the invoice total. Review the difference against the order. |
+| **Marked paid** | The invoice was explicitly marked as paid. Check the transaction records before fulfilling the order. |
+
+## Payment intent statuses
+
+| Status | What it means |
+| --- | --- |
+| **Awaiting payment** | The checkout is waiting for payment. |
+| **Succeeded** | The checkout completed successfully. Match the associated invoice to your order. |
+| **Expired** | The checkout has expired. Review the order before starting a new checkout. |
+
+<Tip>Verify the invoice status, amount, and order reference before delivering products or services.</Tip>
+
+## Next step
+
+[Invoice reconciliation →](/settlements)

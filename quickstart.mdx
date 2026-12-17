@@ -70,4 +70,4 @@ const current = await client.paymentIntents.get(process.argv[2]);
 console.log(current.status);
 ```
 
-Use a [verified webhook](/webhooks) to obtain the invoice ID. Retrieve the invoice on your server and follow the [payment lifecycle](/lifecycle) before marking the test order complete.
+Use a [verified webhook](/webhooks) to obtain the invoice ID. Retrieve the invoice on your server and apply the [order verification checks](/payment-verification#complete-an-order-once) before marking the test order complete.

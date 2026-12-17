@@ -1,0 +1,48 @@
+---
+title: "Verify payment status"
+description: "Track a hosted checkout and its invoice, then decide when to complete a test order."
+---
+
+A [payment intent](/api/get-payment-intent) records the price and checkout session. An [invoice](/api/get-invoice) tracks payment in a particular asset on a particular network. Save both IDs against your order when you use hosted checkout.
+
+For a merchant overview, see [Payment statuses](/lifecycle).
+
+## Payment intent status
+
+| Status | Recommended action |
+| --- | --- |
+| `AWAITING_PAYMENT` | Let the customer continue checkout. |
+| `SUCCEEDED` | Match the associated invoice to the order. |
+| `EXPIRED` | Stop offering this checkout. Review earlier transfers before starting another attempt. |
+
+## Invoice status
+
+| Status | Recommended action |
+| --- | --- |
+| `AWAITING_PAYMENT` | Show the address, asset, network, and remaining amount when available. |
+| `CONFIRMING` | Show confirmation progress and hold fulfillment. |
+| `PAID` | Verify the invoice against your order before completing it. |
+| `EXPIRED` | Hide the payment instructions and review any funds received. |
+
+The optional SDK field `additionalStatus` gives more context. For `PARTIALLY_PAID`, check `amounts.due` and pending confirmations before asking for another transfer. Route `OVERPAID` and `MARKED_PAID` to manual review.
+
+## Show progress
+
+Use the [invoice event stream](/api/stream-invoice-events) to update a checkout screen. In this example, `client` is your sandbox SDK client and `invoiceId` is the saved invoice ID.
+
+```js
+for await (const update of client.invoices.streamEvents(invoiceId)) {
+  console.log(update.status, update.paidAmount?.display);
+  if (["PAID", "EXPIRED"].includes(update.status)) break;
+}
+```
+
+If the stream disconnects, fetch the latest invoice. Use [signed webhooks](/webhooks) for updates after the customer leaves checkout.
+
+## Complete an order once
+
+1. Retrieve the invoice on your server. Match its ID, `storeId`, asset, network, and original price to the saved order. For hosted checkout, check `paymentIntent.id` and the order reference if supplied.
+2. Require `PAID` and review any discrepancy or missing evidence. A redirect alone cannot prove payment.
+3. Record completion and queue fulfillment in one database transaction with a unique constraint on the order ID. Repeated deliveries should leave the order unchanged.
+
+[Reconcile the transfer](/settlements) to confirm your test records agree.
