@@ -11,25 +11,25 @@ A **payment intent** tracks the checkout as a whole. An **invoice** tracks the p
   <div className="jp-desktop-light">
     <img
       src="/images/invoice-flow.svg"
-      alt="An invoice awaits payment. A detected transfer enters confirmation. Once the full amount is confirmed, including any remaining balance, the invoice is paid. At the deadline, an unpaid invoice expires. If part was paid, the expired invoice keeps the additional Partially paid status."
+      alt="When JamsrPay detects a transaction, the invoice shows Confirming. If the customer pays only part of the total, the invoice shows Awaiting payment with a Partially paid badge. Each additional partial payment reduces the amount due. Once the full amount is confirmed, the invoice shows Paid. If the deadline passes with a balance due, the invoice shows Expired and keeps any Partially paid badge."
     />
   </div>
   <div className="jp-desktop-dark">
     <img
       src="/images/invoice-flow-dark.svg"
-      alt="An invoice awaits payment. A detected transfer enters confirmation. Once the full amount is confirmed, including any remaining balance, the invoice is paid. At the deadline, an unpaid invoice expires. If part was paid, the expired invoice keeps the additional Partially paid status."
+      alt="When JamsrPay detects a transaction, the invoice shows Confirming. If the customer pays only part of the total, the invoice shows Awaiting payment with a Partially paid badge. Each additional partial payment reduces the amount due. Once the full amount is confirmed, the invoice shows Paid. If the deadline passes with a balance due, the invoice shows Expired and keeps any Partially paid badge."
     />
   </div>
   <div className="jp-mobile-light">
     <img
       src="/images/invoice-flow-mobile.svg"
-      alt="An invoice awaits payment. A detected transfer enters confirmation. Once the full amount is confirmed, including any remaining balance, the invoice is paid. At the deadline, an unpaid invoice expires. If part was paid, the expired invoice keeps the additional Partially paid status."
+      alt="When JamsrPay detects a transaction, the invoice shows Confirming. If the customer pays only part of the total, the invoice shows Awaiting payment with a Partially paid badge. Each additional partial payment reduces the amount due. Once the full amount is confirmed, the invoice shows Paid. If the deadline passes with a balance due, the invoice shows Expired and keeps any Partially paid badge."
     />
   </div>
   <div className="jp-mobile-dark">
     <img
       src="/images/invoice-flow-mobile-dark.svg"
-      alt="An invoice awaits payment. A detected transfer enters confirmation. Once the full amount is confirmed, including any remaining balance, the invoice is paid. At the deadline, an unpaid invoice expires. If part was paid, the expired invoice keeps the additional Partially paid status."
+      alt="When JamsrPay detects a transaction, the invoice shows Confirming. If the customer pays only part of the total, the invoice shows Awaiting payment with a Partially paid badge. Each additional partial payment reduces the amount due. Once the full amount is confirmed, the invoice shows Paid. If the deadline passes with a balance due, the invoice shows Expired and keeps any Partially paid badge."
     />
   </div>
 </div>
@@ -49,7 +49,7 @@ An invoice can also show one of these details alongside its main status.
 
 | Status | What it means |
 | --- | --- |
-| **Partially paid** | The customer has paid less than the required amount. If the deadline passes with a balance due, the invoice changes to **Expired** and keeps **Partially paid** as an additional status. |
+| **Partially paid** | Each partial payment reduces the amount due. The invoice remains **Awaiting payment** while a balance is due and the deadline has not passed. If the invoice expires, it shows **Expired** and keeps the **Partially paid** badge. |
 | **Overpaid** | The customer has paid more than the required amount. |
 | **Marked paid** | The merchant manually marked the invoice as paid without receiving a payment through JamsrPay. |
 
