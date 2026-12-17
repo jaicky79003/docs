@@ -1,30 +1,26 @@
 ---
-title: "Reconcile sandbox payments"
-sidebarTitle: "Invoice reconciliation"
-description: "Match test transfers to orders and distinguish invoice payment from wallet settlement."
+title: "Understand invoice amounts"
+sidebarTitle: "Invoice amounts"
+description: "See how the price you set relates to what your customer pays and how much they still owe."
 ---
 
-The sandbox simulates a payment flow. A `PAID` invoice describes the invoice state. It does not prove a real wallet payout. The [SDK specification](https://github.com/JamsrPay/sdks/blob/main/specs/public.openapi.json) provides invoice and transaction data but no separate payout report.
+## Invoice amount breakdown
 
-## Match the order
+Suppose you price an order at **12 USD** and your customer chooses USDT on TRON Nile. In this example, checkout shows **12.014718 USDT** as the total to pay.
 
-Use the [invoice ID](/api/get-invoice) saved by your server. For hosted checkout, compare the payment intent ID and external order reference with your records.
+After your customer pays **10 USDT**, the invoice details show the following amounts.
 
-| JavaScript SDK field | What to check |
-| --- | --- |
-| `storeId` | The invoice belongs to your sandbox store. |
-| `amounts.pricing` | Original order price and currency. |
-| `amounts.payable` | Amount requested in the selected crypto asset. |
-| `amounts.paid` and `amounts.due` | Received and remaining amounts, when available. |
-| `assetId` and `networkId` | The asset and test network match the customer’s selection. |
-| `transactions` | Transaction hashes, amounts, and block numbers for the transfer records. |
+| Field | Amount | What it means |
+| --- | --- | --- |
+| **Pricing Amount** | 12 USD | The original price you set for the order. |
+| **Payable Amount** | 12.014718 USDT | The full invoice total in the cryptocurrency your customer chose. |
+| **Paid Amount** | 10 USDT | The total received so far. |
+| **Due Amount** | 2.014718 USDT | The remaining balance. |
 
-## Compare amounts accurately
+## What happens after a partial payment?
 
-For a 50 USD invoice paid in USDT, compare the received USDT with the invoice’s payable USDT amount. Keep the original USD price in a separate field. A later exchange rate may differ.
+JamsrPay automatically updates **Paid Amount** and **Due Amount** as it receives payments. **Payable Amount** stays the same.
 
-Use `display` for customer-facing text. For calculations, use `atomic` as an integer string with `decimals` as the scale. Compare amounts in the same currency and normalize their scales first.
+In this example, checkout asks the customer to send the remaining **2.014718 USDT**. If they send another **2 USDT**, the total paid increases to **12 USDT** and the balance drops to **0.014718 USDT**.
 
-## Investigate differences
-
-Record the invoice ID, order reference, network, and available transaction hashes from `transactions[].transactionId.hash`. If a value is missing, retrieve the invoice again before treating the amount as zero. Hold unresolved orders for review and keep credentials out of support logs.
+While the invoice is open, your customer can see the remaining balance at checkout. See [Payment statuses](/lifecycle) for what happens when the invoice is paid in full or expires.
