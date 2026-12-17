@@ -37,11 +37,11 @@ flowchart TD
 
 An invoice can also show one of these details alongside its main status.
 
-| Status | What to check |
+| Status | What it means |
 | --- | --- |
-| **Partially paid** | The amount received is less than the amount due. Check for pending transfers before asking for the balance. |
-| **Overpaid** | The amount received exceeds the invoice total. Review the difference against the order. |
-| **Marked paid** | The invoice was explicitly marked as paid. Check the transaction records before fulfilling the order. |
+| **Partially paid** | The customer has paid less than the required amount. |
+| **Overpaid** | The customer has paid more than the required amount. |
+| **Marked paid** | The merchant manually marked the invoice as paid without receiving a payment through JamsrPay. |
 
 ## Payment intent statuses
 
