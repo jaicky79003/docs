@@ -39,10 +39,27 @@ for await (const update of client.invoices.streamEvents(invoiceId)) {
 
 If the stream disconnects, fetch the latest invoice. Use [signed webhooks](/webhooks) for updates after the customer leaves checkout.
 
+## Match an invoice to an order
+
+Retrieve the [invoice](/api/get-invoice) using the ID saved with your order. For hosted checkout, also check `paymentIntent.id` and the order reference if supplied.
+
+| JavaScript SDK field | What to check |
+| --- | --- |
+| `storeId` | The invoice belongs to your store. |
+| `assetId` and `networkId` | The asset and network match the customer's selection. |
+| `amounts.pricing` | The original price and currency match the order. |
+| `amounts.payable` | The full amount requested in the selected cryptocurrency. |
+| `amounts.paid` and `amounts.due` | The total received and the remaining balance, when available. |
+| `transactions` | Compare transfer amounts, block numbers and available hashes in `transactions[].transactionId.hash` with your records. |
+
+Compare `amounts.paid` with `amounts.payable` in the same currency. In the [invoice amounts example](/settlements), compare the 10 USDT received with the 12.014718 USDT payable. The 12 USD order price stays separate.
+
+Use `display` for customer-facing text. For calculations, parse `atomic` as an integer and use `decimals` to scale both amounts to the same precision. If a value is missing, fetch the invoice again and leave the order under review until you can verify it. Never assume a missing value is zero.
+
+If the records differ, save the invoice ID, order reference, network and available transaction hashes for investigation. Keep credentials out of support logs. A sandbox invoice with status `PAID` does not confirm a real wallet payout.
+
 ## Complete an order once
 
-1. Retrieve the invoice on your server. Match its ID, `storeId`, asset, network, and original price to the saved order. For hosted checkout, check `paymentIntent.id` and the order reference if supplied.
+1. Match the invoice to the saved order on your server as described above.
 2. Require `PAID` and review any discrepancy or missing evidence. A redirect alone cannot prove payment.
 3. Record completion and queue fulfillment in one database transaction with a unique constraint on the order ID. Repeated deliveries should leave the order unchanged.
-
-[Reconcile the transfer](/settlements) to confirm your test records agree.
