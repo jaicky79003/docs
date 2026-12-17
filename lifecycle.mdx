@@ -5,15 +5,13 @@ description: "Learn what each payment status means and when you can deliver an o
 
 A **payment intent** tracks the checkout as a whole. An **invoice** tracks the payment in the cryptocurrency and network the customer selected.
 
-## How an invoice progresses
-
-A typical payment follows the path to **Paid**. If the payment deadline passes before the customer pays, the invoice can expire.
+## Invoice payment flow
 
 ```mermaid
 flowchart TD
-    A["Awaiting payment"] -->|Transfer detected| B["Confirming"]
-    B -->|Confirmations complete| C["Paid"]
-    A -->|Deadline passes without payment| D["Expired"]
+    A["Awaiting payment"] -->|Payment detected| B["Confirming"]
+    B -->|Full payment confirmed| C["Paid"]
+    A -->|Deadline reached with a balance due| D["Expired"]
     classDef waiting fill:#FFF4CF,stroke:#D79B14,color:#724600
     classDef pending fill:#E8F0FF,stroke:#2D5BE6,color:#163C91
     classDef paid fill:#DDF8EB,stroke:#17845A,color:#09563B
@@ -39,7 +37,7 @@ An invoice can also show one of these details alongside its main status.
 
 | Status | What it means |
 | --- | --- |
-| **Partially paid** | The customer has paid less than the required amount. |
+| **Partially paid** | The customer has paid less than the required amount. If the deadline passes with a balance due, the invoice changes to **Expired** and keeps **Partially paid** as an additional status. |
 | **Overpaid** | The customer has paid more than the required amount. |
 | **Marked paid** | The merchant manually marked the invoice as paid without receiving a payment through JamsrPay. |
 
