@@ -1,4 +1,19 @@
 ---
-title: "Get invoice"
+title: "Get an invoice"
+sidebarTitle: "Get invoice"
+description: "Retrieve the latest payment amounts, confirmations, and transactions for an invoice."
 openapi: openapi.json GET /v1/invoices/{id}
 ---
+
+Use the invoice `id` from invoice creation or `data.invoice_id` from a verified webhook. This request requires no API key.
+
+| Response field | How to use it |
+| --- | --- |
+| `payment_intent.id` | Match the associated checkout when present. |
+| `address.address` | Display the deposit address with `asset_id` and `network_id`. |
+| `amounts.pricing` | Compare the original price and currency with your order. |
+| `amounts.payable` | Read the full cryptocurrency total. |
+| `amounts.paid` and `amounts.due` | Show what arrived and what remains after each payment. |
+| `confirmations.received` and `confirmations.required` | Show blockchain confirmation progress when available. |
+
+Read `additional_status` alongside `status`. An `EXPIRED` invoice can still be `PARTIALLY_PAID`. Missing amounts are unknown. [Verify the order](/payment-verification) before fulfillment.

@@ -1,6 +1,22 @@
 ---
 title: "Stream invoice events"
+sidebarTitle: "Stream invoice events"
+description: "Follow a single invoice over a server-sent events connection."
+playground: simple
 openapi: openapi.json GET /v1/invoices/{id}/events
 ---
 
-Use this server-sent events stream for checkout progress. See [invoice status handling](/payment-verification#complete-an-order-once) for the final server-side check.
+Set `INVOICE_ID` to your saved invoice ID. Use `curl -N` to see events as they arrive. This stream requires no API key.
+
+The JavaScript example uses the [official SDK](/quickstart). The Python example uses `requests` and PHP uses the cURL extension.
+
+## Example event
+
+```text
+event: invoice.update
+data: {"invoice_id":"0193a8f4-2b10-7c00-8000-000000000002","status":"CONFIRMING"}
+```
+
+Use `paid_amount` and `remaining_amount` when present. Stop listening when the status reaches `PAID` or `EXPIRED`. If the connection drops, [fetch the invoice](/api/get-invoice) before reconnecting.
+
+Use [signed webhooks](/webhooks) for server updates after checkout closes. See [the SDK streaming example](/payment-verification#show-progress) for JavaScript.

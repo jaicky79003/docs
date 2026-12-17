@@ -3,7 +3,18 @@
   "theme": "mint",
   "api": {
     "playground": {
-      "display": "simple"
+      "display": "interactive",
+      "proxy": false
+    },
+    "examples": {
+      "languages": [
+        "curl",
+        "javascript",
+        "python",
+        "php"
+      ],
+      "defaults": "required",
+      "prefill": true
     }
   },
   "name": "JamsrPay",
@@ -113,9 +124,14 @@
             "group": "Assets",
             "pages": [
               "api/list-assets",
-              "api/get-asset",
-              "api/list-store-assets",
-              "api/list-store-assets-by-path"
+              "api/get-asset"
+            ]
+          },
+          {
+            "group": "Store assets",
+            "pages": [
+              "api/list-store-assets-by-path",
+              "api/list-store-assets"
             ]
           }
         ]

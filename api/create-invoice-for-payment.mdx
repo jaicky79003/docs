@@ -1,4 +1,10 @@
 ---
-title: "Create invoice for a payment intent"
+title: "Create an invoice for a payment intent"
+sidebarTitle: "Create invoice for intent"
+description: "Use an existing checkout price with the cryptocurrency and network your customer selects."
 openapi: openapi.json POST /v1/payment-intents/{id}/invoices
 ---
+
+Pass the **payment intent ID** in the path. Send `asset_id` and `network_id` from the same [store asset pair](/api/list-store-assets-by-path). The intent supplies the price. This operation requires no API key.
+
+JamsrPay can create or reuse an invoice. Save its `id` alongside the payment intent ID. Use the **invoice ID** to [track payment progress](/api/stream-invoice-events).

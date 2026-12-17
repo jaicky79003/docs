@@ -1,4 +1,12 @@
 ---
-title: "List assets by store ID"
+title: "List store assets by ID"
+sidebarTitle: "List by store ID"
+description: "Get the cryptocurrency and network combinations enabled for checkout."
 openapi: openapi.json GET /v1/store-assets/{store_id}
 ---
+
+Copy **Store ID** from **Store Settings** and replace `{store_id}` in the path. This is the endpoint used by `client.storeAssets.list(storeId)`. No API key is required.
+
+Offer each item in `store_assets` as one choice. For example, if the response includes `USDT` with `TRON_NILE`, pass those two values together when you [create an invoice](/api/create-invoice).
+
+To change these options, [edit your accepted currencies](/accepted-currencies).

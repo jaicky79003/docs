@@ -1,4 +1,10 @@
 ---
-title: "List assets"
+title: "List active assets"
+sidebarTitle: "List active assets"
+description: "Explore the cryptocurrencies available in the sandbox without an API key."
 openapi: openapi.json GET /v1/assets
 ---
+
+Send this request without parameters. Each entry in `assets` includes an `id`, `symbol`, `name`, `type`, `status`, and `logo`.
+
+Use an asset ID such as `USDT` to [look up one asset](/api/get-asset). For checkout, [list your store’s asset and network pairs](/api/list-store-assets-by-path).
